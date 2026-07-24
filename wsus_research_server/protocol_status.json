@@ -1,0 +1,108 @@
+{
+  "schema_version": "tekmyster-wsus-protocol-status-v2",
+  "last_updated": "2026-07-24",
+  "product_version": "0.9.0-beta.2",
+  "compatibility_claim": "controlled-six-build-beta",
+  "end_to_end_result": {
+    "operating_system": "Windows Server 2019 Datacenter",
+    "os_build": "10.0.17763",
+    "update": "KB4589208",
+    "discovery": "success",
+    "download": "success",
+    "installation": "success",
+    "reboot": "success",
+    "post_install_verification": "installed_and_not_reoffered"
+  },
+  "supported_clients": [
+    {
+      "operating_system": "Windows Server 2016 Datacenter",
+      "os_build": "10.0.14393.693",
+      "client_protocol": "1.40",
+      "validation_status": "cold_and_warm_scan"
+    },
+    {
+      "operating_system": "Windows Server 2019 Datacenter",
+      "os_build": "10.0.17763",
+      "client_protocol": "2.0",
+      "validation_status": "discovery_download_install_reboot_post_install"
+    },
+    {
+      "operating_system": "Windows Server 2022 Datacenter",
+      "os_build": "10.0.20348.587",
+      "client_protocol": "2.50",
+      "validation_status": "cold_and_warm_scan"
+    },
+    {
+      "operating_system": "Windows Server 2025 Datacenter",
+      "os_build": "10.0.26100.32230",
+      "client_protocol": "2.90",
+      "validation_status": "cold_and_warm_scan"
+    },
+    {
+      "operating_system": "Windows 10 Enterprise LTSC 2021",
+      "os_build": "10.0.19044.1288",
+      "client_protocol": "2.32",
+      "validation_status": "cold_and_warm_scan"
+    },
+    {
+      "operating_system": "Windows 11 Enterprise 25H2",
+      "os_build": "10.0.26200.6584",
+      "client_protocol": "2.90",
+      "validation_status": "cold_and_warm_scan"
+    }
+  ],
+  "operations": [
+    {
+      "operation": "ClientWebService.GetConfig",
+      "implementation_state": "implemented",
+      "validation_state": "controlled_client_validated"
+    },
+    {
+      "operation": "SimpleAuthWebService.GetAuthorizationCookie",
+      "implementation_state": "implemented",
+      "validation_state": "controlled_client_validated"
+    },
+    {
+      "operation": "ClientWebService.GetCookie",
+      "implementation_state": "implemented",
+      "validation_state": "controlled_client_validated"
+    },
+    {
+      "operation": "ClientWebService.SyncUpdates",
+      "implementation_state": "incremental_metadata_and_targeting",
+      "validation_state": "controlled_client_validated"
+    },
+    {
+      "operation": "ClientWebService.RefreshCache",
+      "implementation_state": "implemented",
+      "validation_state": "contract_validated"
+    },
+    {
+      "operation": "ClientWebService.GetExtendedUpdateInfo",
+      "implementation_state": "core_extended_and_localized_metadata",
+      "validation_state": "controlled_client_validated"
+    },
+    {
+      "operation": "ClientWebService.GetFileLocations",
+      "implementation_state": "approved_digest_addressed_content",
+      "validation_state": "controlled_client_validated"
+    },
+    {
+      "operation": "Content GET HEAD Range",
+      "implementation_state": "static_digest_addressed_content_with_byte_ranges",
+      "validation_state": "controlled_client_validated"
+    },
+    {
+      "operation": "ReportingWebService.ReportEventBatch",
+      "implementation_state": "capture_parse_and_compliance_promotion",
+      "validation_state": "controlled_client_validated"
+    }
+  ],
+  "unknown_soap_behavior": "capture_and_fault",
+  "validation_limits": [
+    "Compatibility is limited to the six exact published operating-system builds.",
+    "One authentic update completed discovery through post-install detection.",
+    "Matching a client protocol version alone does not establish compatibility.",
+    "Replica synchronization, drivers, express packages, and general Microsoft WSUS certification are not claimed."
+  ]
+}

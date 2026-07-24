@@ -6,6 +6,12 @@ This project has not published a stable release yet.
 
 No unreleased changes.
 
+## 0.9.0-beta.2 - 2026-07-24
+
+- Reduced the public package to runtime code, migrations, container/install configuration, essential operational scripts, and administrator/developer documentation.
+- Removed test suites, fixtures, research evidence, lab/VM automation, development utilities and dependencies, internal planning reports, community templates, and AI/Codex helper artifacts.
+- Simplified the container publishing workflow so it builds directly from the production distribution.
+
 ## 0.9.0-beta.1 - 2026-07-23
 
 - Promoted the project from alpha to its first formal beta release using Semantic Versioning.
@@ -21,4 +27,4 @@ No unreleased changes.
 - Existing package version in `pyproject.toml`.
 - Alpha WSUS-compatible research server with controlled Windows client compatibility evidence, PostgreSQL support, Docker support, management API, web UI, synchronization work, reporting structures, and migration history.
 
-See `TASK_LIST.md`, `docs/PROTOCOL_STATUS.md`, and `docs/COMPATIBILITY.md` for current implementation evidence.
+See `docs/PROTOCOL_STATUS.md` and `docs/COMPATIBILITY.md` for the current implementation and compatibility boundary.

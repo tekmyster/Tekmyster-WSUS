@@ -881,7 +881,7 @@ class DisabledSynchronizationProvider:
             "state": "explicit-probe-and-import-only",
             "protocol": "MS-WSUSSS",
             "offline_import_adapter": "manifest-verified OfflineCatalog and MS-WSUSSS evidence importer",
-            "research_document": "docs/SYNCHRONIZATION_RESEARCH.md",
+            "research_document": "docs/WSUS_PROTOCOL_IMPLEMENTATION.md",
             "reason": "Controlled reference and direct Microsoft metadata probes are implemented; unattended scheduling remains disabled by default.",
             "required_evidence": [
                 "Incremental-anchor recovery and retry/backoff validation",

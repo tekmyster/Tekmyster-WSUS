@@ -6,11 +6,10 @@ The supported registry-policy inventory and version caveats are maintained in `d
 
 ## Evidence Flow
 
-1. `Export-WSUSResearchGroupPolicyInventory.ps1` runs on an authorized domain management host using Microsoft's `ActiveDirectory` and `GroupPolicy` modules.
-2. It inventories computer identities, GPO metadata, permissions, WMI-filter names, direct links, inheritance state, and Windows Update registry policy values.
-3. Effective values requested for selected computers are calculated from `Get-GPInheritance` precedence and explicitly labeled for client-observation comparison.
-4. `Get-WSUSResearchClientPolicyObservation.ps1` reads the controlled client's effective Windows Update policy registry values, including an evidence-backed empty result.
-5. The PowerShell module imports both records. The server correlates directory and managed-host identities, persists intended and observed values, and materializes drift for SQL-backed queries.
+1. An authorized domain-management process inventories computer identities, GPO metadata, permissions, WMI-filter names, direct links, inheritance state, and Windows Update registry policy values using Microsoft's `ActiveDirectory` and `GroupPolicy` modules.
+2. Effective values for selected computers are calculated from `Get-GPInheritance` precedence and explicitly labeled for client-observation comparison.
+3. An approved endpoint-management process reads the controlled client's effective Windows Update policy registry values, including an evidence-backed empty result.
+4. The records are imported through the authenticated administrative API. The server correlates directory and managed-host identities, persists intended and observed values, and materializes drift for SQL-backed queries.
 
 ## Safety
 
@@ -24,7 +23,7 @@ The supported registry-policy inventory and version caveats are maintained in `d
 
 - Run the collector on a domain management host with the Microsoft `ActiveDirectory` and `GroupPolicy` modules. A least-privilege read account needs directory read access plus permission to read GPOs, links, permissions, and registry policy values.
 - Generate RSoP on the selected controlled client with `gpresult /x`, retrieve the XML through an already authorized management channel, and supply its directory with `-RsopDirectory`. The collector never enables a remote firewall service for this path.
-- Import inventory and client observations through the authenticated PowerShell module. Imports are transactional; retain the source JSON/XML and hashes for rollback to the prior evidence state.
+- Import inventory and client observations through the authenticated administrative API. Imports are transactional; retain the source JSON/XML and hashes for rollback to the prior evidence state.
 - Recovery from a bad evidence import is database recovery, not domain rollback, because the addon performs no domain writes. Restore PostgreSQL from the validated backup or re-import the last accepted bounded evidence set.
 - Do not grant GPO edit rights to the collector identity. A future write provider requires a separate, explicitly authorized identity and a successful `Backup-GPO` reference before commit.
 

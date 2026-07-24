@@ -4,7 +4,7 @@ An open-source, Python-based WSUS-compatible update server for Linux, containers
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](pyproject.toml)
-[![Release: 0.9.0-beta.1](https://img.shields.io/badge/release-0.9.0--beta.1-blue.svg)](RELEASE.md)
+[![Release: 0.9.0-beta.2](https://img.shields.io/badge/release-0.9.0--beta.2-blue.svg)](RELEASE.md)
 
 Tekmyster WSUS for Linux is an experimental WSUS-compatible server for Linux, containers, and other non-Windows hosts. It is intended for administrators and researchers who want a self-hosted Windows update server, an open-source WSUS-compatible server, or a WSUS server for Linux without requiring the WSUS server component itself to run on Windows Server.
 
@@ -12,9 +12,9 @@ The project currently focuses on protocol compatibility, controlled client valid
 
 ## Project Status
 
-**Status: Beta — 0.9.0-beta.1**
+**Status: Beta — 0.9.0-beta.2**
 
-Tekmyster WSUS has entered beta with a working Python service, automated tests, PostgreSQL-backed persistence, Docker support, a management API, a Microsoft-style web administration console, and controlled Windows client compatibility evidence. The validated compatibility boundary is six exact Windows/WUA builds, with one authentic end-to-end update workflow on Windows Server 2019.
+Tekmyster WSUS has entered beta with a working Python service, PostgreSQL-backed persistence, Docker support, a management API, a Microsoft-style web administration console, and controlled Windows client compatibility evidence. The validated compatibility boundary is six exact Windows/WUA builds, with one authentic end-to-end update workflow on Windows Server 2019.
 
 Production use is **not recommended** yet. The project is appropriate for lab evaluation, protocol research, controlled pilots, and development. Compatibility outside the documented matrix is unverified, and upgrades may introduce breaking database, API, configuration, or protocol behavior changes before a stable release line exists.
 
@@ -50,7 +50,7 @@ Implemented features verified from the current codebase:
 - TLS configuration for WSUS and administrative listeners.
 - Request body limits, rate limits, header redaction, XML DTD/entity rejection, content path confinement, and container hardening.
 - Dockerfile and Docker Compose deployment path using PostgreSQL and persistent content/evidence volumes.
-- PowerShell lab tooling for controlled Windows client policy setup, rollback, compatibility runs, Group Policy observation, and management helpers.
+- Backup, restore, restart, certificate-generation, administrative API, and local-token operational scripts.
 
 Experimental features:
 
@@ -117,10 +117,10 @@ ghcr.io/<owner>/tekmyster-wsus-linux
 Container tags:
 
 - `latest` for the default branch.
-- Semantic release tags such as `v0.9.0-beta.1`.
+- Semantic release tags such as `v0.9.0-beta.2`.
 - Commit SHA tags for traceability.
 
-The container workflow builds on pull requests without publishing, and publishes only from trusted default-branch pushes or version tags after tests pass. Do not bake certificates, passwords, tokens, database files, update content, reports, evidence, or lab artifacts into the image.
+The container workflow builds on pull requests without publishing, and publishes only from trusted default-branch pushes or version tags. Do not bake certificates, passwords, tokens, database files, update content, reports, evidence, or lab artifacts into the image.
 
 ### Local Build Mode
 
@@ -244,45 +244,9 @@ Recommended update flow:
 9. Review logs.
 10. Confirm Windows client scan/update behavior in a controlled group before broad rollout.
 
-## Development
+## Distribution Contents
 
-```powershell
-python -m pip install --requirement requirements-dev.txt
-python -m ruff check wsus_research_server tests scripts/validate_repository.py
-python -m mypy wsus_research_server
-python -m pytest -q
-```
-
-Linux/container smoke testing is available with:
-
-```bash
-./scripts/linux-compat-smoke.sh .
-```
-
-## Repository Metadata
-
-Recommended GitHub repository name:
-
-```text
-tekmyster-wsus-linux
-```
-
-Recommended description:
-
-```text
-An open-source, Python-based WSUS-compatible update server for Linux and other non-Windows systems. Self-host Windows update infrastructure without requiring Windows Server.
-```
-
-Recommended topics, reviewed against the current implementation:
-
-```text
-wsus, linux, windows-update, patch-management, python, update-server, self-hosted,
-windows-server, endpoint-management, systems-administration, windows-updates,
-open-source, infrastructure, devops, sysadmin, security-updates,
-software-distribution, update-management, windows-endpoints, server-management
-```
-
-Leave the website field blank unless project documentation is later published.
+This repository is the runtime distribution. It contains the application, database migrations, container and installation configuration, essential operational scripts, and administrator/developer documentation. Development tests, lab automation, research fixtures, internal design material, and AI/Codex helper files are intentionally excluded.
 
 ## Trademark Notice
 

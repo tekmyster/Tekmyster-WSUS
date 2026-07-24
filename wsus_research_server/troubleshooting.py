@@ -18,7 +18,7 @@ def build_troubleshooting_bundle(
         raise ValueError("redaction profile must be minimal or standard")
     limit = max(1, min(limit, 200))
     settings = services.settings
-    protocol_path = Path(__file__).resolve().parent.parent / "docs" / "protocol_status.json"
+    protocol_path = Path(__file__).resolve().parent / "protocol_status.json"
     protocol_status = (
         json.loads(protocol_path.read_text(encoding="utf-8"))
         if protocol_path.is_file()

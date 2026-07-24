@@ -1,18 +1,20 @@
-# Tekmyster WSUS 0.9.0-beta.1
+# Tekmyster WSUS 0.9.0-beta.2
 
-Release date: 23 July 2026<br>
+Release date: 24 July 2026<br>
 Release channel: Beta<br>
-Semantic version: `0.9.0-beta.1`<br>
-Python distribution version: `0.9.0b1`
+Semantic version: `0.9.0-beta.2`<br>
+Python distribution version: `0.9.0b2`
 
 ## Version rationale
 
-Tekmyster WSUS uses Semantic Versioning 2.0.0. Major version `0` identifies a pre-1.0 compatibility contract, minor version `9` reflects the feature-complete beta candidate, patch version `0` starts this beta line, and `beta.1` identifies the first prerelease validation package.
+Tekmyster WSUS uses Semantic Versioning 2.0.0. Major version `0` identifies a pre-1.0 compatibility contract, minor version `9` reflects the feature-complete beta candidate, patch version `0` identifies this beta line, and `beta.2` identifies the second prerelease package.
 
-The Python distribution uses the PEP 440 normalized spelling `0.9.0b1`; it represents the same product release.
+The Python distribution uses the PEP 440 normalized spelling `0.9.0b2`; it represents the same product release.
 
 ## Beta scope
 
-This release includes the Microsoft-style administration WebUI, computer groups and scoped administrators, inventory-aware update filtering, approvals, synchronization and content workflows, guided wizards, contextual Help, developer API and protocol documentation, Docker packaging, PostgreSQL persistence, and automated validation.
+This release includes the Microsoft-style administration WebUI, computer groups and scoped administrators, inventory-aware update filtering, approvals, synchronization and content workflows, guided wizards, contextual Help, developer API and protocol documentation, Docker packaging, PostgreSQL persistence, and the database migration set.
+
+The published tree is a runtime and operations distribution. Test suites, controlled-lab fixtures, VM automation, research utilities, AI/Codex helper material, internal planning documents, and development-only dependencies are intentionally excluded.
 
 Compatibility remains limited to the tested Windows/WUA matrix in [COMPATIBILITY.md](COMPATIBILITY.md). Beta does not mean Microsoft certification, full Microsoft WSUS parity, or unrestricted production readiness.

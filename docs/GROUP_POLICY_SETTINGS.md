@@ -23,7 +23,7 @@ The addon inventories Windows Update registry policy evidence; it does not confi
 
 The directory collector records direct links, link order, enforcement, block inheritance, security permissions, and WMI-filter identity. For requested computers it calculates an intended value and source GPO from `Get-GPInheritance` order. When a client-local `gpresult /x` artifact is supplied, its applied-GPO IDs filter that calculation and its SHA-256 is retained as RSoP evidence. Without that artifact the calculation remains explicitly labeled as inheritance-only because security filtering, WMI evaluation, loopback, replication state, and local policy can alter the applied result.
 
-`Get-WSUSResearchClientPolicyObservation.ps1` reads the controlled client's effective registry values. The server compares intended and client-observed values and reports `match`, `mismatch`, or missing-evidence drift. Client observation is the authority for whether a value actually reached that client; an empty observation remains a hashed ledger event instead of disappearing from the evidence model.
+An approved endpoint-management process reads the controlled client's effective registry values and submits the bounded observation through the authenticated administrative API. The server compares intended and client-observed values and reports `match`, `mismatch`, or missing-evidence drift. Client observation is the authority for whether a value actually reached that client; an empty observation remains a hashed ledger event instead of disappearing from the evidence model.
 
 ## Sources
 

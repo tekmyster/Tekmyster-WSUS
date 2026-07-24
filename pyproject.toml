@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wsus-research-server"
-version = "0.9.0b1"
+version = "0.9.0b2"
 description = "Tekmyster WSUS: an open-source WSUS-compatible update server for Linux and containers"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
@@ -40,17 +40,6 @@ classifiers = [
   "Topic :: System :: Systems Administration",
 ]
 
-[project.optional-dependencies]
-dev = [
-  "httpx2==2.7.0",
-  "pytest==9.1.1",
-  "hypothesis==6.156.4",
-  "ruff==0.15.20",
-  "mypy==2.3.0",
-  "pip-audit==2.10.1",
-  "pycdlib==1.16.0",
-]
-
 [project.scripts]
 tekmyster-wsus = "wsus_research_server.app:main"
 wsus-research-server = "wsus_research_server.app:main"
@@ -59,24 +48,4 @@ wsus-research-server = "wsus_research_server.app:main"
 include = ["wsus_research_server*"]
 
 [tool.setuptools.package-data]
-wsus_research_server = ["web_help/*.html"]
-
-[tool.ruff]
-target-version = "py313"
-line-length = 100
-exclude = ["wsus_research_server/app.py", "wsus_research_server/plugins_builtin/web_ui.py"]
-
-[[tool.mypy.overrides]]
-module = ["wsus_research_server.app", "wsus_research_server.plugins_builtin.web_ui"]
-ignore_errors = true
-
-[tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I"]
-
-[tool.mypy]
-python_version = "3.13"
-check_untyped_defs = true
-ignore_missing_imports = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-exclude = ["wsus_research_server/app.py", "wsus_research_server/plugins_builtin/web_ui.py"]
+wsus_research_server = ["protocol_status.json", "web_help/*.html"]

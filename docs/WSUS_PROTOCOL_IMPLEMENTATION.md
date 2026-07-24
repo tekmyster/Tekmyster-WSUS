@@ -45,7 +45,7 @@ When reproducing the server, keep those labels in code comments, tests, evidence
 | What does a successful approval mean? | Administrative policy only; scan, applicability, download, install, reboot, and reporting remain distinct evidence states | Microsoft phase model plus project-observed end-to-end behavior |
 | When may content be returned? | Reauthorize per client at URL generation and byte serving; require selection/approval and mode-specific readiness | Application-owned least-privilege gate |
 | How do raw WUA events become compliance? | Retain all bounded reports, but promote only recognized update GUID/state evidence | Application-owned evidence qualification |
-| How are WUA-version differences handled? | Preserve exact golden exchanges per validated build and implement only observed/defined operation variants | Project-observed fixtures under `fixtures/golden` |
+| How are WUA-version differences handled? | Preserve validation evidence per tested build and implement only observed/defined operation variants | Published compatibility matrix and internal controlled validation records |
 
 ## 1. Keep the three planes separate
 
@@ -271,7 +271,7 @@ For each WUA request the WSUS listener:
 | 8 | `/Content/{digest-derived-name}` or Microsoft URL | HTTP `GET`/`HEAD`/range | Transfers the update payload |
 | 9 | `/ReportingWebService/ReportingWebService.asmx` | `ReportEventBatch` | Stores raw/parsed evidence and updates recognized inventory/compliance state |
 
-Exact calls and order vary by Windows/WUA version. Golden traces for validated builds live under `fixtures/golden`.
+Exact calls and order vary by Windows/WUA version. The validated build boundary is published in `docs/COMPATIBILITY.md`; raw traces remain controlled validation records outside the runtime distribution.
 
 ### 7.4 Incremental `SyncUpdates`
 
@@ -376,4 +376,4 @@ The current client correlation begins with source address and is strengthened by
 
 Implemented client operations are `GetConfig`, `GetAuthorizationCookie`, `GetCookie`, incremental `SyncUpdates`, `RefreshCache`, `GetExtendedUpdateInfo`, `GetFileLocations`, content `GET`/`HEAD`/single-range, and `ReportEventBatch`. Unknown SOAP actions return an explicit HTTP 501 SOAP fault and are captured.
 
-Replica/downstream WSUS administration, full driver hardware matching, BITS parity, express packages, every metadata edge case, broad fleet validation, and general Microsoft WSUS certification are not claimed. Consult `docs/PROTOCOL_STATUS.md`, `docs/COMPATIBILITY.md`, and `fixtures/golden` before changing that boundary.
+Replica/downstream WSUS administration, full driver hardware matching, BITS parity, express packages, every metadata edge case, broad fleet validation, and general Microsoft WSUS certification are not claimed. Consult `docs/PROTOCOL_STATUS.md` and `docs/COMPATIBILITY.md` before changing that boundary.

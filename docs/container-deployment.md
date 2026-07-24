@@ -38,7 +38,7 @@ docker compose up -d --no-build
 Prefer a version or immutable SHA tag for controlled production promotion:
 
 ```bash
-export WSUS_RESEARCH_IMAGE=ghcr.io/<owner>/tekmyster-wsus-linux:v0.9.0-beta.1
+export WSUS_RESEARCH_IMAGE=ghcr.io/<owner>/tekmyster-wsus-linux:v0.9.0-beta.2
 ```
 
 The image runs as a non-root user. The publishing workflow attaches an SBOM,

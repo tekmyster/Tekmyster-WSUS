@@ -1,6 +1,6 @@
 # User Guide
 
-Tekmyster WSUS 0.9.0-beta.1 is a beta WSUS-compatible update service for controlled labs and production-style pilots. This guide explains the daily operator workflow in the web console and points to the backend process required to build the Microsoft synchronization path.
+Tekmyster WSUS 0.9.0-beta.2 is a beta WSUS-compatible update service for controlled labs and production-style pilots. This guide explains the daily operator workflow in the web console and points to the backend process required to build the Microsoft synchronization path.
 
 Do not treat this project as a complete Microsoft WSUS replacement yet. Compatibility is limited to the tested matrix in [COMPATIBILITY.md](COMPATIBILITY.md).
 
@@ -118,7 +118,7 @@ Use the tree to:
 
 The console does not classify servers from hostnames. It uses normalized directory/backend attributes where supplied and otherwise shows a neutral computer type. Directory credentials stay on the server and are never returned to the browser.
 
-Deployment **Apply** remains disabled until the exact target/method/task configuration passes Preview. Queue acceptance is not reported as execution success. Live per-computer pending, running, success, failure, cancelled, unreachable, error, and output states are shown when the backend supplies them. See [WEBUI_DEPLOYMENT_BACKEND_REQUIREMENTS.md](WEBUI_DEPLOYMENT_BACKEND_REQUIREMENTS.md) for provider limitations.
+Deployment **Apply** remains disabled until the exact target/method/task configuration passes Preview. Queue acceptance is not reported as execution success. Live per-computer pending, running, success, failure, cancelled, unreachable, error, and output states are shown when the backend supplies them. See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) for provider limitations.
 
 ## Troubleshooting
 
@@ -163,42 +163,13 @@ Developers should start with [DEVELOPER_API.md](DEVELOPER_API.md) and use the ca
 
 To add or edit an administrator, open **Administration > Users and Roles** and follow the four-page wizard: **Account**, **Roles**, **Computer Scope**, and **Confirmation**. For a domain user, select **Find**, then choose a result returned by Active Directory; free-form domain identities are not accepted. On Computer Scope, choose **Select OUs...** or **Select Groups...** for a Microsoft-style searchable, multi-select directory object picker. You may instead type distinguished names manually, one per line; values entered manually that are not present in the synchronized directory are preserved when the picker is applied. Review the effective-access summary, provide the audit justification, and select **Finish**. Local passwords require at least 12 characters and are stored only as PBKDF2-SHA256 hashes. Domain passwords remain in Active Directory and are never stored by this server.
 
-## PowerShell Management
+## Programmatic Administration
 
-The PowerShell module provides scriptable administrative access.
+Administrators should use the WebUI for normal operations. For approved automation, use the documented administrative API and the retained `scripts/invoke-admin-api.ps1` request helper. Open **Administration > Developer API** or see [DEVELOPER_API.md](DEVELOPER_API.md) for authentication, scopes, examples, and the live endpoint catalog.
 
-```powershell
-Import-Module .\powershell\WSUSResearch\WSUSResearch.psd1
-$token = Read-Host "Admin token" -AsSecureString
-Connect-WSUSResearchServer -Uri https://wsus.example.com:8444 -Token $token
-Get-WSUSResearchHealth
-Get-WSUSResearchSynchronizationStatus
-Start-WSUSResearchSynchronization -Confirm:$false
-```
+## Connect Windows Clients
 
-See [POWERSHELL_MANAGEMENT.md](POWERSHELL_MANAGEMENT.md) for the full command set.
-
-## Windows Client Lab Pointing
-
-For controlled lab clients, use the provided rollback-aware script rather than hand-editing policy.
-
-```powershell
-.\scripts\windows-wsus-lab-client.ps1 `
-  -Action point `
-  -ServerUrl https://wsus-research.example.com:8443 `
-  -HostName wsus-research.example.com `
-  -HostAddress 192.0.2.10 `
-  -TrustedRootCertificatePath .\work\certs\wsus-research.crt `
-  -TriggerScan
-```
-
-Rollback:
-
-```powershell
-.\scripts\windows-wsus-lab-client.ps1 -Action rollback
-```
-
-The script backs up and restores WSUS registry policy, optional hosts-file mapping, trusted root certificate state, and restarts `wuauserv`.
+Configure Windows Update policy by Group Policy or your established device-management platform. Set both **Specify intranet Microsoft update service location** values to the Tekmyster WSUS client URL, distribute the issuing TLS certificate to the computer trust store when an internal CA is used, and assign client-side targeting only when that mode is enabled. Confirm the computer appears in **Computers** after its first detection cycle. See [GROUP_POLICY_SETTINGS.md](GROUP_POLICY_SETTINGS.md) and the WebUI Help connection section for the full workflow.
 
 ## Daily Checks
 

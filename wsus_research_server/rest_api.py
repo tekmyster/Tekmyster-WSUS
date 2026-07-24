@@ -5788,7 +5788,7 @@ def plugins(ctx: RequestContext) -> Response:
 
 
 def protocol_status(ctx: RequestContext) -> Response:
-    status_path = Path(__file__).resolve().parent.parent / "docs" / "protocol_status.json"
+    status_path = Path(__file__).resolve().parent / "protocol_status.json"
     if not status_path.exists():
         return encode_json(
             {"error": "protocol status file not found", "path": str(status_path)}, status=404

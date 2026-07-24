@@ -32,7 +32,7 @@ The anonymized controlled client `WSUSLAB-SRV01 / 192.0.2.50`, running Windows S
 
 ## Additional Client Validation
 
-Five independent disposable clients completed cold and warm managed-server scans: Windows Server 2016, 2022, and 2025, Windows 10 Enterprise LTSC 2021, and Windows 11 Enterprise 25H2. Together with the Server 2019 end-to-end client, the validated matrix covers client protocol versions 1.40, 2.0, 2.32, 2.50, and 2.90. Every selected SOAP exchange returned HTTP 200 and every disposable-client run verified policy, hosts, and certificate rollback. Exact operations differ by WUA generation and are retained in `fixtures/golden`.
+Five independent disposable clients completed cold and warm managed-server scans: Windows Server 2016, 2022, and 2025, Windows 10 Enterprise LTSC 2021, and Windows 11 Enterprise 25H2. Together with the Server 2019 end-to-end client, the validated matrix covers client protocol versions 1.40, 2.0, 2.32, 2.50, and 2.90. Every selected SOAP exchange returned HTTP 200 and every disposable-client run verified policy, hosts, and certificate rollback. Exact validated builds and support boundaries are published in `docs/COMPATIBILITY.md`; internal capture fixtures are not included in the runtime distribution.
 
 ## Compatibility Boundary
 

@@ -29,4 +29,4 @@ Python support range: `>=3.13,<3.14`.
 | httpcore2 | 2.7.0 | Test HTTP transport | BSD-3-Clause |
 | AnyIO | 4.14.2 | ASGI concurrency support | MIT |
 
-Versions are pinned in `requirements.txt`, `requirements-dev.txt`, and `pyproject.toml`. The WSUS-facing listener, SOAP parser, SQLite store, TLS termination, and content server otherwise use the Python standard library.
+Runtime versions are pinned in `requirements.txt` and `pyproject.toml`. The WSUS-facing listener, SOAP parser, SQLite store, TLS termination, and content server otherwise use the Python standard library.

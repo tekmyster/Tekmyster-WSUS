@@ -1014,7 +1014,7 @@ security, and recovery</p>
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0in 5.4pt 0in 5.4pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  105%'>Tekmyster WSUS 0.9.0-beta.1 (Beta)</p>
+  105%'>Tekmyster WSUS 0.9.0-beta.2 (Beta)</p>
   </td>
  </tr>
  <tr style='page-break-inside:avoid'>
@@ -1053,7 +1053,7 @@ security, and recovery</p>
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0in 5.4pt 0in 5.4pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  105%'>3.0 — 23 July 2026</p>
+  105%'>3.1 — 24 July 2026</p>
   </td>
  </tr>
  <tr style='page-break-inside:avoid'>
@@ -2574,7 +2574,7 @@ src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIC
 4 — Computers page: directory tree, connected-client counts, and deployment
 methods.</p>
 
-<h2>5.1 Controlled-lab script method</h2>
+<h2>5.1 Managed client configuration</h2>
 
 <div align=center>
 
@@ -2616,8 +2616,8 @@ methods.</p>
   <p class=MsoNormal style='margin-bottom:2.0pt'><b><span style='font-size:
   10.5pt;line-height:125%;color:#17365D'>Point the client</span></b></p>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  105%'><span style='font-size:9.0pt;line-height:105%'>Run the rollback-aware
-  script locally as Administrator on an approved lab host.</span></p>
+  105%'><span style='font-size:9.0pt;line-height:105%'>Use Group Policy or an
+  approved device-management platform to configure the client.</span></p>
   </td>
  </tr>
 </table>
@@ -2635,26 +2635,25 @@ methods.</p>
   <td width=624 valign=top style='width:6.5in;border:solid windowtext 1.0pt;
   background:#F7F7F7;padding:4.0pt 6.0pt 4.0pt 6.0pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'>.\scripts\windows-wsus-lab-client.ps1
-  `</span></p>
+  normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'>Specify intranet Microsoft update service location</span></p>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
   normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'> 
-  -Action point `</span></p>
+  Set both service URLs to https://wsus.example.test:8443</span></p>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
   normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'> 
-  -ServerUrl https://wsus.example.test:8443 `</span></p>
+  Distribute the issuing TLS certificate to the computer trust store</span></p>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
   normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'> 
-  -HostName wsus.example.test `</span></p>
+  Apply the GPO to the authorized computer scope</span></p>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
   normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'> 
-  -HostAddress 192.0.2.10 `</span></p>
+  Trigger policy refresh and Windows Update detection</span></p>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
   normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'> 
-  -TrustedRootCertificatePath .\work\certs\wsus-research.crt `</span></p>
+  Confirm the computer appears in the WebUI Computers page</span></p>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
   normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'> 
-  -TriggerScan</span></p>
+  Verify last contact, OS inventory, and target group</span></p>
   </td>
  </tr>
 </table>
@@ -2702,11 +2701,11 @@ methods.</p>
   </td>
   <td width=571 style='width:5.95in;background:#F4F8FC;padding:4.0pt 6.0pt 4.0pt 6.0pt'>
   <p class=MsoNormal style='margin-bottom:2.0pt'><b><span style='font-size:
-  10.5pt;line-height:125%;color:#17365D'>Rollback when the test ends</span></b></p>
+  10.5pt;line-height:125%;color:#17365D'>Remove temporary policy when required</span></b></p>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
   105%'><span style='font-size:9.0pt;line-height:105%'>Restore the prior WSUS
-  policy, hosts-file entry, trusted-root state, and Windows Update service
-  configuration.</span></p>
+  policy through the policy owner and confirm the client returns to its
+  previous Windows Update configuration.</span></p>
   </td>
  </tr>
 </table>
@@ -2724,8 +2723,7 @@ methods.</p>
   <td width=624 valign=top style='width:6.5in;border:solid windowtext 1.0pt;
   background:#F7F7F7;padding:4.0pt 6.0pt 4.0pt 6.0pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'>.\scripts\windows-wsus-lab-client.ps1
-  -Action rollback</span></p>
+  normal'><span style='font-size:8.0pt;font-family:Consolas;color:#222222'>Unlink or revert the temporary GPO, then refresh computer policy</span></p>
   </td>
  </tr>
 </table>
@@ -4510,9 +4508,9 @@ for durable population, identity, group, approval, authorization, and
 compliance resolution. The complete implementation guide is maintained in
 docs/WSUS_PROTOCOL_IMPLEMENTATION.md.</p>
 
-<p class=MsoNormal>Validate with protocol_status.json, exact build records in
-fixtures/golden, unit/contract tests, captured exchanges, disposable Windows
-clients, and an end-to-end content/install/reboot/post-install run. Unknown
+<p class=MsoNormal>Validate with protocol_status.json, the published compatibility
+matrix, controlled validation records, disposable Windows clients, and an
+end-to-end content/install/reboot/post-install run. Unknown
 Windows builds are untested, not implicitly compatible.</p>
 
 <h2>12.5 Audit</h2>
@@ -5202,8 +5200,7 @@ backup digest does not match.</p>
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0in 5.4pt 0in 5.4pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  105%'><span style='font-size:9.5pt;line-height:105%'>Get-WSUSResearchHealth;
-  Get-WSUSResearchSynchronizationStatus</span></p>
+  105%'><span style='font-size:9.5pt;line-height:105%'>Overview and Synchronizations pages</span></p>
   </td>
  </tr>
  <tr style='page-break-inside:avoid'>
@@ -5216,7 +5213,7 @@ backup digest does not match.</p>
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0in 5.4pt 0in 5.4pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  105%'><span style='font-size:9.5pt;line-height:105%'>Get-WSUSResearchContentStatus</span></p>
+  105%'><span style='font-size:9.5pt;line-height:105%'>Download Status page</span></p>
   </td>
  </tr>
  <tr style='page-break-inside:avoid'>
@@ -5229,8 +5226,7 @@ backup digest does not match.</p>
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0in 5.4pt 0in 5.4pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  105%'><span style='font-size:9.5pt;line-height:105%'>Start-WSUSResearchSynchronization
-  -Confirm:$false</span></p>
+  105%'><span style='font-size:9.5pt;line-height:105%'>Synchronizations &gt; Synchronize Now</span></p>
   </td>
  </tr>
  <tr style='page-break-inside:avoid'>
@@ -5243,8 +5239,7 @@ backup digest does not match.</p>
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0in 5.4pt 0in 5.4pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  105%'><span style='font-size:9.5pt;line-height:105%'>Start-WSUSResearchContentDownload
-  -UpdateId &lt;GUID&gt; -AllowNetworkFetch -MaxDownloadBytes &lt;cap&gt;</span></p>
+  105%'><span style='font-size:9.5pt;line-height:105%'>Download Status &gt; Download updates</span></p>
   </td>
  </tr>
  <tr style='page-break-inside:avoid'>
@@ -5257,8 +5252,7 @@ backup digest does not match.</p>
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0in 5.4pt 0in 5.4pt'>
   <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
-  105%'><span style='font-size:9.5pt;line-height:105%'>.\scripts\windows-wsus-lab-client.ps1
-  -Action rollback</span></p>
+  105%'><span style='font-size:9.5pt;line-height:105%'>Revert the assigned Group Policy and refresh the client</span></p>
   </td>
  </tr>
 </table>
@@ -5278,7 +5272,7 @@ backup digest does not match.</p>
   105%'><span style='font-size:8.5pt;line-height:105%'>USER_GUIDE.md — console
   workflow<br>
   API_SPECIFICATION.md / ENDPOINTS.md — APIs<br>
-  POWERSHELL_MANAGEMENT.md — automation<br>
+  DEVELOPER_API.md — approved automation<br>
   BACKUP_RESTORE.md — recovery<br>
   troubleshooting.md — failure triage</span></p>
   </td>
@@ -5467,7 +5461,26 @@ backup digest does not match.</p>
   padding:0in 5.4pt 0in 5.4pt'>
   <p class=MsoNormal>Rebranded the console and documentation as Tekmyster
   WSUS, promoted the product to Beta, and standardized the application release
-  as Semantic Version 0.9.0-beta.1.</p>
+  as Semantic Version 0.9.0-beta.1. Revision 3.1 packages the runtime as
+  0.9.0-beta.2.</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=164 valign=top style='width:156.0pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal>3.1</p>
+  </td>
+  <td width=146 valign=top style='width:156.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal>24 July 2026</p>
+  </td>
+  <td width=313 valign=top style='width:156.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=MsoNormal>Updated for Tekmyster WSUS 0.9.0-beta.2 and the reduced
+  runtime-only distribution. Development, test, research, VM/lab, and
+  AI/Codex helper material is not part of the server package.</p>
   </td>
  </tr>
  <tr style='page-break-inside:avoid'>

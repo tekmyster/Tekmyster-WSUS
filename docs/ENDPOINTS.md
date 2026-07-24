@@ -129,7 +129,7 @@ Management collection endpoints use SQL-backed server-side querying and return:
 }
 ```
 
-Common parameters are `page` (minimum 1), `page_size` (1 through 200), `q` or `search`, `sort`, and `order=asc|desc`. Each endpoint advertises a bounded set of direct filters; unsupported filter or sort names return HTTP 400 rather than being ignored. OpenAPI lists every authenticated route, while the detailed allowed field sets are returned in validation errors and covered by contract tests.
+Common parameters are `page` (minimum 1), `page_size` (1 through 200), `q` or `search`, `sort`, and `order=asc|desc`. Each endpoint advertises a bounded set of direct filters; unsupported filter or sort names return HTTP 400 rather than being ignored. OpenAPI lists every authenticated route, while the detailed allowed field sets are returned in validation errors.
 
 Interactive docs: `/api/docs`. Machine schema: `/api/openapi.json`.
 

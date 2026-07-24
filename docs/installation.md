@@ -13,7 +13,7 @@ Tekmyster WSUS can run from source for lab work or from Docker Compose for conta
 ## Source-Based Lab Install
 
 ```powershell
-python -m pip install --requirement requirements-dev.txt
+python -m pip install --requirement requirements.txt
 $env:WSUS_RESEARCH_ADMIN_TOKEN = [guid]::NewGuid().ToString('N')
 python -m wsus_research_server --allowed-client 127.0.0.1
 ```
@@ -31,12 +31,12 @@ Edit `.env` first. Do not use example passwords, token peppers, certificate path
 
 ## Published Image Mode
 
-After the GitHub Container Registry workflow is enabled for the public repository, production-oriented servers can use:
+After a container image is published to GitHub Container Registry, production-oriented servers can use:
 
 ```yaml
 services:
   wsus-research-server:
-    image: ghcr.io/<owner>/tekmyster-wsus-linux:latest
+    image: ghcr.io/tekmyster/tekmyster-wsus-linux:latest
 ```
 
 Then update with:

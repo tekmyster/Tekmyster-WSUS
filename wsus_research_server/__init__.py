@@ -3,4 +3,4 @@
 PRODUCT_NAME = "Tekmyster WSUS"
 PRODUCT_EDITION = "for Linux"
 RELEASE_CHANNEL = "Beta"
-__version__ = "0.9.0-beta.1"
+__version__ = "0.9.0-beta.2"
