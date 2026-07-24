@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a reproducible Tekmyster WSUS bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not include secrets, `.env` files, TLS private keys, raw captures, database dumps, or private client identifiers.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release tag, image tag, or commit SHA.
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment mode
+      options:
+        - Source / local lab
+        - Docker Compose
+        - Published container image
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Host OS, Python version, database backend, Docker version, and relevant redacted configuration.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs
+      description: Paste only redacted logs. Do not include tokens, keys, raw capture bodies, or private infrastructure details.
+      render: text

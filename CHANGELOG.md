@@ -1,0 +1,24 @@
+# Changelog
+
+This project has not published a stable release yet.
+
+## Unreleased
+
+No unreleased changes.
+
+## 0.9.0-beta.1 - 2026-07-23
+
+- Promoted the project from alpha to its first formal beta release using Semantic Versioning.
+- Standardized the visible product identity as Tekmyster WSUS across the WebUI, Help, API metadata, documentation, and container metadata.
+- Added a globally visible Beta badge and application version to the administration console.
+- Added the branded `tekmyster-wsus` command while preserving the legacy command and internal identifiers for compatibility.
+- Delivered Microsoft-style group-scoped update applicability, classification and product filtering, guided update and administrator wizards, integrated content management, developer API documentation, protocol architecture documentation, and contextual Help.
+- Prepared public repository documentation, contribution templates, dependency updates, CI, security checks, and container publishing with SBOM/provenance attestations.
+- Documented the beta compatibility boundary, Docker deployment model, GitHub Container Registry publishing plan, and cautious server update process.
+
+## 0.2.0 - 2026-07-16
+
+- Existing package version in `pyproject.toml`.
+- Alpha WSUS-compatible research server with controlled Windows client compatibility evidence, PostgreSQL support, Docker support, management API, web UI, synchronization work, reporting structures, and migration history.
+
+See `TASK_LIST.md`, `docs/PROTOCOL_STATUS.md`, and `docs/COMPATIBILITY.md` for current implementation evidence.

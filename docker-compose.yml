@@ -1,0 +1,80 @@
+services:
+  postgres:
+    image: postgres:17.10
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${WSUS_RESEARCH_POSTGRES_DB:-wsus_research}
+      POSTGRES_USER: ${WSUS_RESEARCH_POSTGRES_USER:-wsus_research}
+      POSTGRES_PASSWORD: ${WSUS_RESEARCH_POSTGRES_PASSWORD:?set WSUS_RESEARCH_POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+
+  wsus-research-server:
+    image: ${WSUS_RESEARCH_IMAGE:-tekmyster-wsus-linux:local}
+    build: .
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8443:8443"
+      - "127.0.0.1:8444:8444"
+    environment:
+      WSUS_RESEARCH_DEPLOYMENT_MODE: production
+      WSUS_RESEARCH_HOST: 0.0.0.0
+      WSUS_RESEARCH_PORT: 8443
+      WSUS_RESEARCH_ADMIN_HOST: 0.0.0.0
+      WSUS_RESEARCH_ADMIN_PORT: 8444
+      WSUS_RESEARCH_ALLOW_NON_LOOPBACK_ADMIN: "true"
+      WSUS_RESEARCH_AUTH_MODE: oidc
+      WSUS_RESEARCH_OIDC_ISSUER: ${WSUS_RESEARCH_OIDC_ISSUER:?set WSUS_RESEARCH_OIDC_ISSUER}
+      WSUS_RESEARCH_OIDC_AUDIENCE: ${WSUS_RESEARCH_OIDC_AUDIENCE:?set WSUS_RESEARCH_OIDC_AUDIENCE}
+      WSUS_RESEARCH_OIDC_GROUP_ROLE_MAPPINGS: ${WSUS_RESEARCH_OIDC_GROUP_ROLE_MAPPINGS:?set WSUS_RESEARCH_OIDC_GROUP_ROLE_MAPPINGS}
+      WSUS_RESEARCH_API_TOKEN_PEPPER: ${WSUS_RESEARCH_API_TOKEN_PEPPER:?set WSUS_RESEARCH_API_TOKEN_PEPPER}
+      WSUS_RESEARCH_ALLOWED_CLIENTS: ${WSUS_RESEARCH_ALLOWED_CLIENTS:-127.0.0.1}
+      WSUS_RESEARCH_DB: ${WSUS_RESEARCH_DATABASE_URL:?set WSUS_RESEARCH_DATABASE_URL}
+      WSUS_RESEARCH_CONTENT_DIR: /app/content
+      WSUS_RESEARCH_TLS_CERT: /app/certs/wsus.crt
+      WSUS_RESEARCH_TLS_KEY: /app/certs/wsus.key
+      WSUS_RESEARCH_ADMIN_TLS_CERT: /app/certs/admin.crt
+      WSUS_RESEARCH_ADMIN_TLS_KEY: /app/certs/admin.key
+      WSUS_RESEARCH_SYNCHRONIZATION_ENABLED: "true"
+      WSUS_RESEARCH_SYNCHRONIZATION_UPSTREAM_URL: ${WSUS_RESEARCH_SYNCHRONIZATION_UPSTREAM_URL:-https://sws.update.microsoft.com}
+      WSUS_RESEARCH_SYNCHRONIZATION_ACCOUNT_NAME: ${WSUS_RESEARCH_SYNCHRONIZATION_ACCOUNT_NAME:?set WSUS_RESEARCH_SYNCHRONIZATION_ACCOUNT_NAME}
+      WSUS_RESEARCH_SYNCHRONIZATION_ACCOUNT_GUID: ${WSUS_RESEARCH_SYNCHRONIZATION_ACCOUNT_GUID:?set WSUS_RESEARCH_SYNCHRONIZATION_ACCOUNT_GUID}
+      WSUS_RESEARCH_SYNCHRONIZATION_INTERVAL_MINUTES: ${WSUS_RESEARCH_SYNCHRONIZATION_INTERVAL_MINUTES:-360}
+      WSUS_RESEARCH_SYNCHRONIZATION_TIMEOUT_SECONDS: ${WSUS_RESEARCH_SYNCHRONIZATION_TIMEOUT_SECONDS:-300}
+      WSUS_RESEARCH_SYNCHRONIZATION_EVIDENCE_DIR: /app/work/synchronization
+      WSUS_RESEARCH_SYNCHRONIZATION_PROXY_URL: ${WSUS_RESEARCH_SYNCHRONIZATION_PROXY_URL:-}
+    volumes:
+      - content-data:/app/content:rw
+      - sync-evidence:/app/work/synchronization:rw
+      - ${WSUS_RESEARCH_CERT_DIR:?set WSUS_RESEARCH_CERT_DIR}:/app/certs:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request; urllib.request.urlopen('https://127.0.0.1:8443/health', context=ssl._create_unverified_context(), timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    stop_grace_period: 20s
+
+volumes:
+  postgres-data:
+  content-data:
+  sync-evidence:

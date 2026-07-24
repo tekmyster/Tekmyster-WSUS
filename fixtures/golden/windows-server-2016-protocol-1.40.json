@@ -1,0 +1,92 @@
+{
+  "schema_version": "wsus-research-compatibility-evidence-v1",
+  "generated_from": {
+    "inventory": "work/windows-lab/WUACLIENT2016/compatibility-inventory.json",
+    "protocol_run": "work/windows-lab/WUACLIENT2016/protocol-run.json",
+    "capture_bundle": "work/windows-lab/WUACLIENT2016/session-19-protocol-capture-bundle.json"
+  },
+  "client": {
+    "name": "WUACLIENT2016",
+    "address": "192.0.2.42",
+    "operating_system": "Windows Server 2016 Datacenter Evaluation",
+    "os_build": "14393.693",
+    "architecture": "AMD64",
+    "wua_version": "10.0.14393.594",
+    "user_agent": "Windows-Update-Agent/10.0.10011.16384 Client-Protocol/1.40",
+    "client_protocol": "1.40"
+  },
+  "cold_scan": {
+    "result_code": 2,
+    "applicable_update_count": 0,
+    "duration_seconds": null,
+    "capture_ids": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "operations": [
+      "GetConfig",
+      "GetAuthorizationCookie",
+      "GetCookie",
+      "SyncUpdates",
+      "SyncUpdates",
+      "SyncUpdates",
+      "GetAuthorizationCookie",
+      "GetCookie",
+      "GetExtendedUpdateInfo"
+    ],
+    "http_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "warm_scan": {
+    "result_code": 2,
+    "applicable_update_count": 0,
+    "duration_seconds": null,
+    "capture_ids": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "operations": [
+      "GetAuthorizationCookie",
+      "GetCookie",
+      "SyncUpdates",
+      "SyncUpdates"
+    ],
+    "http_statuses": [
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "capture_bundle": {
+    "bundle_id": "session-19-df2c3777828dc3941d4a58e3",
+    "session_id": 19,
+    "sha256": "3a9b0d5fcfc2eefa925d0780f5da67be78f2c9cedbde18919a42c18530786889",
+    "size": 2219496
+  },
+  "rollback": {
+    "verified": true,
+    "experiment_status": "rolled_back",
+    "policy_values_absent": true,
+    "hosts_mapping_absent": true,
+    "temporary_certificate_absent": true
+  }
+}

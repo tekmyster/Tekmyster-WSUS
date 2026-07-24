@@ -1,0 +1,74 @@
+{
+  "schema_version": "wsus-research-compatibility-evidence-v1",
+  "generated_from": {
+    "inventory": "work/windows-lab/WUACLIENT11/compatibility-inventory.json",
+    "protocol_run": "work/windows-lab/WUACLIENT11/protocol-run.json",
+    "capture_bundle": "work/windows-lab/WUACLIENT11/session-51-protocol-capture-bundle-20260716T224834652Z.json"
+  },
+  "client": {
+    "name": "WUACLIENT11",
+    "address": "192.0.2.44",
+    "operating_system": "Windows 11 Enterprise 25H2 Evaluation",
+    "os_build": "26200.6584",
+    "architecture": "AMD64",
+    "wua_version": "1450.2508.4042.0",
+    "user_agent": "Windows-Update-Agent/1450.2508.4042.0 Client-Protocol/2.90",
+    "client_protocol": "2.90"
+  },
+  "cold_scan": {
+    "result_code": 2,
+    "applicable_update_count": 0,
+    "duration_seconds": 7.387,
+    "capture_ids": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "operations": [
+      "GetConfig",
+      "GetAuthorizationCookie",
+      "GetCookie",
+      "SyncUpdates",
+      "SyncUpdates",
+      "GetExtendedUpdateInfo"
+    ],
+    "http_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "warm_scan": {
+    "result_code": 2,
+    "applicable_update_count": 0,
+    "duration_seconds": 2.031,
+    "capture_ids": [
+      57
+    ],
+    "operations": [
+      "SyncUpdates"
+    ],
+    "http_statuses": [
+      200
+    ]
+  },
+  "capture_bundle": {
+    "bundle_id": "session-51-22c14bd9803938241a003a77",
+    "session_id": 51,
+    "sha256": "1bf7eb12d0187cdb9eae997a4645e872cffd9288cee36663d940d21510185137",
+    "size": 1721152
+  },
+  "rollback": {
+    "verified": true,
+    "experiment_status": "rolled_back",
+    "policy_values_absent": true,
+    "hosts_mapping_absent": true,
+    "temporary_certificate_absent": true
+  }
+}

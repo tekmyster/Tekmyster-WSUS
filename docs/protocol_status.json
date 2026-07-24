@@ -1,0 +1,314 @@
+{
+  "schema_version": "wsus-research-protocol-status-v1",
+  "last_updated": "2026-07-16",
+  "scope": "Anonymized controlled Windows Update Agents to wsus.example.test:8443",
+  "compatibility_claim": "controlled_six-build_single-update_prototype",
+  "prototype_result": {
+    "update": "KB4589208",
+    "update_id": "6ff42e10-9088-4141-af0e-826fa7eee8c5",
+    "revision": 501,
+    "discovery": "success",
+    "download": "success_hresult_0",
+    "installation": "success_hresult_0",
+    "reboot": "success",
+    "post_install_verification": "installed_and_not_offered_by_microsoft_update",
+    "cleanup": "complete"
+  },
+  "supported_clients": [
+    {
+      "name": "WSUSLAB-SRV01",
+      "address": "192.0.2.50",
+      "operating_system": "Windows Server 2019 Datacenter",
+      "os_build": "10.0.17763",
+      "installed_wua_version": "10.0.17763.9020",
+      "observed_user_agent": "Windows-Update-Agent/10.0.10011.16384 Client-Protocol/2.0",
+      "architecture": "x64",
+      "validation_status": "discovery_download_install_reboot_and_post_install_detection",
+      "evidence": "fixtures/golden/windows-server-2019-end-to-end.json",
+      "last_verified": "2026-07-16"
+    },
+    {
+      "name": "WUACLIENT2016",
+      "address": "192.0.2.42",
+      "operating_system": "Windows Server 2016 Datacenter Evaluation",
+      "os_build": "10.0.14393.693",
+      "installed_wua_version": "10.0.14393.594",
+      "observed_user_agent": "Windows-Update-Agent/10.0.10011.16384 Client-Protocol/1.40",
+      "architecture": "x64",
+      "validation_status": "cold_and_warm_scan_http_200_and_exact_rollback",
+      "evidence": "fixtures/golden/windows-server-2016-protocol-1.40.json",
+      "last_verified": "2026-07-16"
+    },
+    {
+      "name": "WUACLIENT2022",
+      "address": "192.0.2.45",
+      "operating_system": "Windows Server 2022 Datacenter Evaluation",
+      "os_build": "10.0.20348.587",
+      "installed_wua_version": "10.0.20348.502",
+      "observed_user_agent": "Windows-Update-Agent/10.0.10011.16384 Client-Protocol/2.50",
+      "architecture": "x64",
+      "validation_status": "cold_and_warm_scan_http_200_repeat_and_exact_rollback",
+      "evidence": "fixtures/golden/windows-server-2022-protocol-2.50.json",
+      "last_verified": "2026-07-16"
+    },
+    {
+      "name": "WUACLIENT2025",
+      "address": "192.0.2.41",
+      "operating_system": "Windows Server 2025 Datacenter Evaluation",
+      "os_build": "10.0.26100.32230",
+      "installed_wua_version": "1451.2512.5042.0",
+      "observed_user_agent": "Windows-Update-Agent/1451.2512.5042.0 Client-Protocol/2.90",
+      "architecture": "x64",
+      "validation_status": "cold_and_warm_scan_http_200_and_exact_rollback",
+      "evidence": "fixtures/golden/windows-server-2025-protocol-2.90.json",
+      "last_verified": "2026-07-16"
+    },
+    {
+      "name": "WUACLIENT10",
+      "address": "192.0.2.43",
+      "operating_system": "Windows 10 Enterprise LTSC 2021 Evaluation",
+      "os_build": "10.0.19044.1288",
+      "installed_wua_version": "10.0.19041.1288",
+      "observed_user_agent": "Windows-Update-Agent/10.0.10011.16384 Client-Protocol/2.32",
+      "architecture": "x64",
+      "validation_status": "cold_and_warm_scan_http_200_and_exact_rollback",
+      "evidence": "fixtures/golden/windows-10-ltsc-2021-protocol-2.32.json",
+      "last_verified": "2026-07-16"
+    },
+    {
+      "name": "WUACLIENT11",
+      "address": "192.0.2.44",
+      "operating_system": "Windows 11 Enterprise 25H2 Evaluation",
+      "os_build": "10.0.26200.6584",
+      "installed_wua_version": "1450.2508.4042.0",
+      "observed_user_agent": "Windows-Update-Agent/1450.2508.4042.0 Client-Protocol/2.90",
+      "architecture": "x64",
+      "validation_status": "cold_and_warm_scan_http_200_and_exact_rollback",
+      "evidence": "fixtures/golden/windows-11-25h2-protocol-2.90.json",
+      "last_verified": "2026-07-16"
+    }
+  ],
+  "unsupported_clients": [
+    {
+      "description": "Every Windows Update Agent and operating-system version other than the six controlled builds above",
+      "reason": "not tested",
+      "status": "unknown_not_claimed"
+    }
+  ],
+  "operations": [
+    {
+      "operation": "ClientWebService.GetConfig",
+      "endpoint": "/ClientWebService/client.asmx",
+      "owner": "wsus_research_server.plugins_builtin.soap_scaffold",
+      "discovery_state": "observed",
+      "implementation_state": "experimental_response",
+      "validation_state": "live_validated_through_successful_install_workflow",
+      "confidence": "high_for_controlled_client",
+      "evidence": [
+        "withheld:metadata-pass9-capture",
+        "withheld:metadata-content-pass10-capture"
+      ],
+      "tests": [
+        "tests.test_server.WSUSResearchServerTests.test_get_config_returns_documented_scaffold_response"
+      ],
+      "known_differences": [
+        "Returns the minimum documented configuration needed by the controlled workflow."
+      ],
+      "open_questions": [
+        "Which configuration properties are required by other WUA builds?"
+      ]
+    },
+    {
+      "operation": "SimpleAuthWebService.GetAuthorizationCookie",
+      "endpoint": "/SimpleAuthWebService/SimpleAuth.asmx",
+      "owner": "wsus_research_server.plugins_builtin.soap_scaffold",
+      "discovery_state": "observed",
+      "implementation_state": "experimental_response",
+      "validation_state": "live_validated_through_successful_install_workflow",
+      "confidence": "high_for_controlled_client",
+      "evidence": [
+        "withheld:metadata-content-pass10-capture",
+        "withheld:system-install-success-pass14-capture"
+      ],
+      "tests": [
+        "tests.test_server.WSUSResearchServerTests.test_get_authorization_cookie_returns_documented_scaffold_response"
+      ],
+      "known_differences": [
+        "CookieData is prototype-owned opaque data, not a Microsoft token."
+      ],
+      "open_questions": [
+        "Whether other targeting plug-ins require additional cookie semantics."
+      ]
+    },
+    {
+      "operation": "ClientWebService.GetCookie",
+      "endpoint": "/ClientWebService/client.asmx",
+      "owner": "wsus_research_server.plugins_builtin.soap_scaffold",
+      "discovery_state": "observed",
+      "implementation_state": "experimental_response",
+      "validation_state": "live_validated_through_successful_install_workflow",
+      "confidence": "high_for_controlled_client",
+      "evidence": [
+        "withheld:metadata-content-pass10-capture",
+        "withheld:system-install-success-pass14-capture"
+      ],
+      "tests": [
+        "tests.test_server.WSUSResearchServerTests.test_get_cookie_returns_documented_scaffold_response"
+      ],
+      "known_differences": [
+        "EncryptedData is prototype-owned opaque state and is not cryptographically equivalent to WSUS."
+      ],
+      "open_questions": [
+        "Required state and rotation semantics for multi-client use."
+      ]
+    },
+    {
+      "operation": "ClientWebService.SyncUpdates",
+      "endpoint": "/ClientWebService/client.asmx",
+      "owner": "wsus_research_server.plugins_builtin.soap_scaffold and wsus_research_server.offline_catalog",
+      "discovery_state": "observed",
+      "implementation_state": "offline_fixture_metadata_with_incremental_cache_behavior",
+      "validation_state": "live_validated_nonempty_discovery_cached_retry_install_and_post_install_zero_result",
+      "confidence": "high_for_controlled_client_and_fixture",
+      "evidence": [
+        "withheld:metadata-pass9-capture",
+        "withheld:metadata-content-pass10-capture",
+        "withheld:system-install-duplicate-pass13-result",
+        "withheld:system-install-success-pass14-result",
+        "withheld:hardened-post-install-detection-pass16-result"
+      ],
+      "tests": [
+        "tests.test_server.WSUSResearchServerTests.test_sync_updates_returns_empty_documented_scaffold_response",
+        "tests.test_server.OfflineCatalogProtocolTests.test_fixture_sync_cache_and_extended_metadata_flow"
+      ],
+      "known_differences": [
+        "Metadata comes from a manifest-verified Microsoft offline scan package, while approval and deployment fields are prototype-owned.",
+        "Only explicit update-ID approval is implemented; there is no general WSUS group policy engine."
+      ],
+      "open_questions": [
+        "Behavior for large catalogs, supersedence chains, languages, and other WUA builds."
+      ]
+    },
+    {
+      "operation": "ClientWebService.RefreshCache",
+      "endpoint": "/ClientWebService/client.asmx",
+      "owner": "wsus_research_server.plugins_builtin.soap_scaffold",
+      "discovery_state": "documented_not_live_observed",
+      "implementation_state": "fixture_identity_mapping",
+      "validation_state": "automated_contract_only",
+      "confidence": "medium",
+      "evidence": [
+        "tests/test_server.py"
+      ],
+      "tests": [
+        "tests.test_server.OfflineCatalogProtocolTests.test_fixture_sync_cache_and_extended_metadata_flow"
+      ],
+      "known_differences": [
+        "No live call was required by the controlled workflow."
+      ],
+      "open_questions": [
+        "Trigger conditions on other clients."
+      ]
+    },
+    {
+      "operation": "ClientWebService.GetExtendedUpdateInfo",
+      "endpoint": "/ClientWebService/client.asmx",
+      "owner": "wsus_research_server.plugins_builtin.soap_scaffold and wsus_research_server.offline_catalog",
+      "discovery_state": "observed",
+      "implementation_state": "core_extended_and_localized_fixture_fragments",
+      "validation_state": "live_validated_client_discovered_kb4589208",
+      "confidence": "high_for_controlled_fixture",
+      "evidence": [
+        "withheld:metadata-pass9-capture",
+        "withheld:metadata-content-pass10-capture"
+      ],
+      "tests": [
+        "tests.test_server.OfflineCatalogProtocolTests.test_fixture_sync_cache_and_extended_metadata_flow"
+      ],
+      "known_differences": [
+        "Locale fallback is intentionally small and deterministic."
+      ],
+      "open_questions": [
+        "Additional fragment types used by other handlers and locales."
+      ]
+    },
+    {
+      "operation": "ClientWebService.GetFileLocations",
+      "endpoint": "/ClientWebService/client.asmx",
+      "owner": "wsus_research_server.plugins_builtin.soap_scaffold",
+      "discovery_state": "observed",
+      "implementation_state": "explicitly_staged_digest_addressed_content_only",
+      "validation_state": "live_validated_successful_system_download",
+      "confidence": "high_for_controlled_content",
+      "evidence": [
+        "withheld:system-download-success-pass12-capture",
+        "withheld:system-download-wrapper-pass12-result"
+      ],
+      "tests": [
+        "tests.test_server.OfflineCatalogProtocolTests.test_file_location_is_exposed_only_for_explicitly_staged_content"
+      ],
+      "known_differences": [
+        "A location is omitted unless content serving is explicitly enabled and the exact SHA-1-named file is staged."
+      ],
+      "open_questions": [
+        "Multi-file updates and alternate download URL behavior."
+      ]
+    },
+    {
+      "operation": "Content GET HEAD Range",
+      "endpoint": "/Content/{digest}.{suffix}",
+      "owner": "wsus_research_server.plugins_builtin.content_stub",
+      "discovery_state": "observed",
+      "implementation_state": "static_digest_addressed_content_with_byte_ranges",
+      "validation_state": "live_validated_successful_system_download",
+      "confidence": "high_for_controlled_content",
+      "evidence": [
+        "withheld:system-download-success-pass12-capture",
+        "withheld:system-download-wrapper-pass12-result"
+      ],
+      "tests": [
+        "tests.test_server.WSUSResearchServerTests.test_content_stub_serves_existing_file"
+      ],
+      "known_differences": [
+        "No upstream fetching, cache fill, or peer delivery exists."
+      ],
+      "open_questions": [
+        "Delivery behavior for very large payloads and concurrent clients."
+      ]
+    },
+    {
+      "operation": "ReportingWebService.ReportEventBatch",
+      "endpoint": "/ReportingWebService/ReportingWebService.asmx",
+      "owner": "wsus_research_server.plugins_builtin.soap_scaffold",
+      "discovery_state": "observed",
+      "implementation_state": "capture_and_acknowledge",
+      "validation_state": "live_observed_through_install_and_post_install_detection",
+      "confidence": "medium",
+      "evidence": [
+        "withheld:system-install-success-pass14-report",
+        "withheld:hardened-post-install-pass16-report"
+      ],
+      "tests": [
+        "tests.test_server.WSUSResearchServerTests.test_report_event_batch_is_captured_and_acknowledged"
+      ],
+      "known_differences": [
+        "Events are preserved raw and are not promoted to compliance state."
+      ],
+      "open_questions": [
+        "Semantic mapping for event IDs and state transitions."
+      ]
+    }
+  ],
+  "unsupported_operations": [
+    {
+      "state": "capture_and_fault",
+      "description": "Any WUA SOAP action not listed above returns Server.NotImplemented. Explicit MS-WSUSSS product/classification filtering, metadata import, and bounded verified Microsoft content jobs are separate; unattended scheduling, replica deployment, and reporting-rollup synchronization are not implemented."
+    }
+  ],
+  "validation_limits": [
+    "Six exact client operating-system builds were tested across protocol versions 1.40, 2.0, 2.32, 2.50, and 2.90.",
+    "One small authentic update was installed.",
+    "No WUA-to-prototype versus WUA-to-reference semantic differential capture is available.",
+    "Metadata-only Microsoft synchronization was explicitly tested; no unattended, content, replica, domain-wide, or general WSUS replacement claim is made."
+  ]
+}

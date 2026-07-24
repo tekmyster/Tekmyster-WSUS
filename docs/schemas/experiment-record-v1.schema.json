@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wsus.example.test/schemas/experiment-record-v1.schema.json",
+  "title": "WSUS Research Experiment Record v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "objective",
+    "status",
+    "client",
+    "environment",
+    "procedure",
+    "expected_result",
+    "actual_result",
+    "interpretation",
+    "confidence",
+    "cleanup"
+  ],
+  "properties": {
+    "schema_version": {"const": "wsus-research-experiment-v1"},
+    "experiment_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "objective": {"type": "string", "minLength": 1},
+    "status": {"enum": ["planned", "running", "completed", "failed", "blocked", "cancelled"]},
+    "client": {"type": "object"},
+    "environment": {"type": "object"},
+    "procedure": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "expected_result": {"type": "string", "minLength": 1},
+    "actual_result": {"type": "string", "minLength": 1},
+    "interpretation": {"type": "string", "minLength": 1},
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "cleanup": {"type": "object"},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "artifact_checksum_manifest": {"type": "string"},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}

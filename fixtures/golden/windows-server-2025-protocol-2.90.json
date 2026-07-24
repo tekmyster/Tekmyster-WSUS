@@ -1,0 +1,65 @@
+{
+  "schema_version": "wsus-research-compatibility-evidence-v1",
+  "observed_at": "2026-07-16T21:36:06Z",
+  "client": {
+    "name": "WUACLIENT2025",
+    "address": "192.0.2.41",
+    "operating_system": "Windows Server 2025 Datacenter Evaluation",
+    "os_build": "10.0.26100.32230",
+    "architecture": "AMD64",
+    "wua_version": "1451.2512.5042.0",
+    "user_agent": "Windows-Update-Agent/1451.2512.5042.0 Client-Protocol/2.90"
+  },
+  "service": {
+    "name": "wsus.example.test",
+    "address": "192.0.2.10",
+    "port": 8443,
+    "transport": "HTTPS"
+  },
+  "cold_scan": {
+    "result_code": 2,
+    "applicable_update_count": 0,
+    "duration_seconds": 4.4,
+    "http_statuses": [200, 200, 200, 200, 200, 200, 200, 200, 200],
+    "operations": [
+      "GetConfig",
+      "GetAuthorizationCookie",
+      "GetCookie",
+      "SyncUpdates",
+      "SyncUpdates",
+      "SyncUpdates",
+      "GetAuthorizationCookie",
+      "GetCookie",
+      "GetExtendedUpdateInfo"
+    ],
+    "capture_bundle": {
+      "bundle_id": "session-6-bed82e533a847a921b1ab73f",
+      "sha256": "a601db10e1cab2e44cc8cb9a314c60aa7105a3f1749d8a8a9374a38fe2b0650c",
+      "size": 1807766
+    }
+  },
+  "warm_scan": {
+    "result_code": 2,
+    "applicable_update_count": 0,
+    "duration_seconds": 3.452,
+    "http_statuses": [200, 200, 200, 200],
+    "operations": [
+      "GetAuthorizationCookie",
+      "GetCookie",
+      "SyncUpdates",
+      "SyncUpdates"
+    ],
+    "combined_capture_bundle": {
+      "bundle_id": "session-6-6bee93bfa32fa815e76c5bb8",
+      "sha256": "bbd528b2c2cdab9b7dd3675f266ff9057dc7d8a525f9c9a8c654138d4b9214f7",
+      "size": 1942015
+    }
+  },
+  "rollback": {
+    "state": "rolled_back",
+    "verified_at": "2026-07-17T01:37:32Z",
+    "policy_values_absent": ["WUServer", "WUStatusServer", "UseWUServer"],
+    "hosts_mapping_absent": true,
+    "temporary_certificate_absent": true
+  }
+}
