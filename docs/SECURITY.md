@@ -55,4 +55,4 @@ SOAP bodies may contain client identifiers and update state. Keep `artifacts/`, 
 5. Restore Windows client policy, hosts, certificate, cache, and task state using exact-path or exact-value cleanup.
 6. File a private vulnerability report when appropriate.
 
-Tekmyster WSUS for Linux is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.
+Tekmyster WSUS is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.

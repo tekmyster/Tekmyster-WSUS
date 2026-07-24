@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wsus-research-server"
-version = "0.9.0b2"
-description = "Tekmyster WSUS: an open-source WSUS-compatible update server for Linux and containers"
+version = "0.9.0b3"
+description = "Tekmyster WSUS: a Windows-compatible WSUS server written in Python for non-Windows server platforms"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 license = {text = "MIT"}

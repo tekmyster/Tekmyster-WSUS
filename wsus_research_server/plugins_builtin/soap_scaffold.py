@@ -78,7 +78,7 @@ def handle_soap(ctx: RequestContext) -> Response:
     notes = "Captured SOAP request. Action-specific protocol details are unknown/not implemented."
     response_body = soap_fault(
         code="Server.NotImplemented",
-        reason="This WSUS research server captured the request but does not yet implement this SOAP action.",
+        reason="This Tekmyster WSUS server captured the request but does not yet implement this SOAP action.",
         soap_action=soap_action,
     )
     status = 501

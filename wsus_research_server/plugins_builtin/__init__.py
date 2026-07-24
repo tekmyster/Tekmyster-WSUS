@@ -1,1 +1,1 @@
-"""Built-in plugins for WSUS research server."""
+"""Built-in plugins for the Tekmyster WSUS Windows-compatible server."""

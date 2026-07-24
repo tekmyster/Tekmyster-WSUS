@@ -6,6 +6,11 @@ This project has not published a stable release yet.
 
 No unreleased changes.
 
+## 0.9.0-beta.3 - 2026-07-24
+
+- Corrected the product identity to describe Tekmyster WSUS as a Windows-compatible WSUS server written in Python for non-Windows server platforms.
+- Removed the inaccurate Linux-first and experimental-server wording from public documentation, package metadata, container metadata, and command-line identity.
+
 ## 0.9.0-beta.2 - 2026-07-24
 
 - Reduced the public package to runtime code, migrations, container/install configuration, essential operational scripts, and administrator/developer documentation.

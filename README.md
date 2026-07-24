@@ -1,18 +1,18 @@
 # Tekmyster WSUS
 
-An open-source, Python-based WSUS-compatible update server for Linux, containers, and other non-Windows systems.
+An open-source, Windows-compatible WSUS server written in Python to run on Linux, containers, and other non-Windows server platforms.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](pyproject.toml)
-[![Release: 0.9.0-beta.2](https://img.shields.io/badge/release-0.9.0--beta.2-blue.svg)](RELEASE.md)
+[![Release: 0.9.0-beta.3](https://img.shields.io/badge/release-0.9.0--beta.3-blue.svg)](RELEASE.md)
 
-Tekmyster WSUS for Linux is an experimental WSUS-compatible server for Linux, containers, and other non-Windows hosts. It is intended for administrators and researchers who want a self-hosted Windows update server, an open-source WSUS-compatible server, or a WSUS server for Linux without requiring the WSUS server component itself to run on Windows Server.
+Tekmyster WSUS is a Windows-compatible WSUS server written in Python so the server component can run on Linux, in containers, and on other non-Windows server platforms. It provides WSUS-compatible update services and Microsoft-style administration workflows for managed Windows computers without requiring the server itself to run on Windows Server.
 
 The project currently focuses on protocol compatibility, controlled client validation, metadata synchronization, authenticated administration, content staging, reporting evidence, and containerized operation. Implementation maturity and compatibility are limited to the tested feature set below; this repository should not be treated as a complete Microsoft WSUS replacement.
 
 ## Project Status
 
-**Status: Beta — 0.9.0-beta.2**
+**Status: Beta — 0.9.0-beta.3**
 
 Tekmyster WSUS has entered beta with a working Python service, PostgreSQL-backed persistence, Docker support, a management API, a Microsoft-style web administration console, and controlled Windows client compatibility evidence. The validated compatibility boundary is six exact Windows/WUA builds, with one authentic end-to-end update workflow on Windows Server 2019.
 
@@ -31,9 +31,9 @@ Not yet broadly tested:
 
 ## Why This Project Exists
 
-Traditional WSUS deployments require Windows Server. Some administrators prefer Linux-hosted infrastructure, containerized deployment, auditable open-source services, or lighter operational footprints for Windows update infrastructure.
+The Microsoft WSUS server role runs on Windows Server. Some administrators need the same Windows update-management function on Linux-hosted infrastructure, container platforms, or another non-Windows server operating system.
 
-Tekmyster WSUS for Linux attempts to provide WSUS-compatible update services from a Linux or other non-Windows host while keeping compatibility claims tied to tested behavior. It does not claim Microsoft certification, full WSUS parity, or drop-in replacement status.
+Tekmyster WSUS implements a Windows-compatible WSUS server in Python, separating the Windows client-management role from the operating system that hosts the server. Compatibility claims remain tied to tested Windows and Windows Update Agent builds. The project does not claim Microsoft certification or complete WSUS feature parity.
 
 ## Key Features
 
@@ -117,7 +117,7 @@ ghcr.io/<owner>/tekmyster-wsus-linux
 Container tags:
 
 - `latest` for the default branch.
-- Semantic release tags such as `v0.9.0-beta.2`.
+- Semantic release tags such as `v0.9.0-beta.3`.
 - Commit SHA tags for traceability.
 
 The container workflow builds on pull requests without publishing, and publishes only from trusted default-branch pushes or version tags. Do not bake certificates, passwords, tokens, database files, update content, reports, evidence, or lab artifacts into the image.
@@ -250,4 +250,4 @@ This repository is the runtime distribution. It contains the application, databa
 
 ## Trademark Notice
 
-Tekmyster WSUS for Linux is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.
+Tekmyster WSUS is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.

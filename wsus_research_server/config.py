@@ -124,7 +124,7 @@ def _load_file(path: str | None) -> dict[str, Any]:
 
 
 def load_settings(argv: list[str] | None = None) -> Settings:
-    parser = argparse.ArgumentParser(description="WSUS research server prototype")
+    parser = argparse.ArgumentParser(description="Tekmyster WSUS Windows-compatible server")
     parser.add_argument("--deployment-mode", choices=("lab", "production"))
     parser.add_argument("--host")
     parser.add_argument("--port", type=int)

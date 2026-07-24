@@ -1,6 +1,6 @@
 # Tekmyster WSUS Documentation
 
-Tekmyster WSUS for Linux is an open-source, Python-based WSUS-compatible update server for Linux and other non-Windows systems.
+Tekmyster WSUS is an open-source, Windows-compatible WSUS server written in Python to run on Linux, containers, and other non-Windows server platforms while managing Windows computers.
 
 Start here:
 
@@ -16,6 +16,6 @@ Start here:
 - [Troubleshooting](troubleshooting.md)
 - [Protocol notes](protocol-notes.md)
 
-Current release: **0.9.0-beta.2 (Beta)**. Controlled pilot use is appropriate within the documented compatibility boundary; production use as an enterprise update authority is not yet recommended until compatibility, security, migration, scale, and operations gates are broader and repeatable.
+Current release: **0.9.0-beta.3 (Beta)**. Controlled pilot use is appropriate within the documented compatibility boundary; production use as an enterprise update authority is not yet recommended until compatibility, security, migration, scale, and operations gates are broader and repeatable.
 
-Tekmyster WSUS for Linux is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.
+Tekmyster WSUS is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.

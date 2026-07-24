@@ -1,8 +1,8 @@
 FROM python:3.13-slim
 
 LABEL org.opencontainers.image.title="Tekmyster WSUS" \
-      org.opencontainers.image.description="Open-source WSUS-compatible update server for Linux and containers" \
-      org.opencontainers.image.version="0.9.0-beta.2" \
+      org.opencontainers.image.description="Windows-compatible WSUS server written in Python for non-Windows server platforms" \
+      org.opencontainers.image.version="0.9.0-beta.3" \
       org.opencontainers.image.vendor="Tekmyster"
 
 WORKDIR /app

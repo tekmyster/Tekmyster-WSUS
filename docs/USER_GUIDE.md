@@ -1,6 +1,6 @@
 # User Guide
 
-Tekmyster WSUS 0.9.0-beta.2 is a beta WSUS-compatible update service for controlled labs and production-style pilots. This guide explains the daily operator workflow in the web console and points to the backend process required to build the Microsoft synchronization path.
+Tekmyster WSUS 0.9.0-beta.3 is a beta Windows-compatible WSUS server written in Python for non-Windows server platforms. This guide explains the daily operator workflow in the web console and points to the backend process required to build the Microsoft synchronization path.
 
 Do not treat this project as a complete Microsoft WSUS replacement yet. Compatibility is limited to the tested matrix in [COMPATIBILITY.md](COMPATIBILITY.md).
 

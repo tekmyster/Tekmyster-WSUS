@@ -5422,7 +5422,7 @@ async function renderHelp(params = {}) {
   const topic = String(params.topic || "").replace(/[^a-z0-9-]/gi, "");
   const source = topic ? `/ui/help-document#${encodeURIComponent(topic)}` : "/ui/help-document";
   view.innerHTML = `
-    ${pageHeader("Administrator Help", "Tekmyster WSUS Administrator Knowledge Base — Revision 3.1.")}
+    ${pageHeader("Administrator Help", "Tekmyster WSUS Administrator Knowledge Base — Revision 3.2.")}
     <section class="panel help-panel">
       <iframe id="help-frame" class="help-frame" src="${source}" title="Tekmyster WSUS Administrator Knowledge Base"></iframe>
     </section>

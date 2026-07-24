@@ -1,6 +1,6 @@
 # Architecture
 
-Tekmyster WSUS for Linux is a Python service with separate WSUS-compatible and administrative surfaces.
+Tekmyster WSUS is a Windows-compatible WSUS server written in Python, with separate Windows Update client and administrative surfaces, designed to run on non-Windows server platforms.
 
 For the detailed design package, see:
 

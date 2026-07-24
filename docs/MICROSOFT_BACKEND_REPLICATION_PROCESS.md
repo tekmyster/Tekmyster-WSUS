@@ -1,6 +1,6 @@
 # Microsoft Backend Replication Process
 
-This document explains how to reproduce the backend path that connects Tekmyster WSUS for Linux to Microsoft Update, imports metadata, stages content, and serves Windows Update Agent clients.
+This document explains how to reproduce the backend path that connects the Python-based Tekmyster WSUS server to Microsoft Update, imports metadata, stages content, and serves Windows Update Agent clients.
 
 For the implementation details that are not supplied as a complete build recipe by the Microsoft wire specifications—including exact orchestration, persistence boundaries, client-specific catalog projection, identity correlation, content authorization, reporting qualification, and evidence labels—read [WSUS_PROTOCOL_IMPLEMENTATION.md](WSUS_PROTOCOL_IMPLEMENTATION.md) first and use this document as the deployment procedure.
 

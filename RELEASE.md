@@ -1,19 +1,19 @@
-# Tekmyster WSUS 0.9.0-beta.2
+# Tekmyster WSUS 0.9.0-beta.3
 
 Release date: 24 July 2026<br>
 Release channel: Beta<br>
-Semantic version: `0.9.0-beta.2`<br>
-Python distribution version: `0.9.0b2`
+Semantic version: `0.9.0-beta.3`<br>
+Python distribution version: `0.9.0b3`
 
 ## Version rationale
 
-Tekmyster WSUS uses Semantic Versioning 2.0.0. Major version `0` identifies a pre-1.0 compatibility contract, minor version `9` reflects the feature-complete beta candidate, patch version `0` identifies this beta line, and `beta.2` identifies the second prerelease package.
+Tekmyster WSUS uses Semantic Versioning 2.0.0. Major version `0` identifies a pre-1.0 compatibility contract, minor version `9` reflects the feature-complete beta candidate, patch version `0` identifies this beta line, and `beta.3` identifies the third prerelease package.
 
-The Python distribution uses the PEP 440 normalized spelling `0.9.0b2`; it represents the same product release.
+The Python distribution uses the PEP 440 normalized spelling `0.9.0b3`; it represents the same product release.
 
 ## Beta scope
 
-This release includes the Microsoft-style administration WebUI, computer groups and scoped administrators, inventory-aware update filtering, approvals, synchronization and content workflows, guided wizards, contextual Help, developer API and protocol documentation, Docker packaging, PostgreSQL persistence, and the database migration set.
+This release defines Tekmyster WSUS as a Windows-compatible WSUS server written in Python to run on Linux, containers, and other non-Windows server platforms. It includes the Microsoft-style administration WebUI, computer groups and scoped administrators, inventory-aware update filtering, approvals, synchronization and content workflows, guided wizards, contextual Help, developer API and protocol documentation, Docker packaging, PostgreSQL persistence, and the database migration set.
 
 The published tree is a runtime and operations distribution. Test suites, controlled-lab fixtures, VM automation, research utilities, AI/Codex helper material, internal planning documents, and development-only dependencies are intentionally excluded.
 

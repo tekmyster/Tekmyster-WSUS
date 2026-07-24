@@ -1,6 +1,6 @@
 # Compatibility
 
-Tekmyster WSUS 0.9.0-beta.2 is beta software with a narrow tested compatibility boundary.
+Tekmyster WSUS 0.9.0-beta.3 is beta software with a narrow tested compatibility boundary.
 
 The detailed compatibility matrix is maintained in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). That file is the source of truth for tested Windows clients, WUA versions, protocol versions, runtime environments, and known unknowns.
 

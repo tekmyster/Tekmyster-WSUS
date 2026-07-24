@@ -1,6 +1,6 @@
 # Compatibility
 
-Tekmyster WSUS 0.9.0-beta.2 is beta software with a narrow tested compatibility boundary. Unknown means untested, not failed.
+Tekmyster WSUS 0.9.0-beta.3 is beta software with a narrow tested compatibility boundary. Unknown means untested, not failed.
 
 ## Validated Matrix
 
@@ -38,4 +38,4 @@ Tekmyster WSUS 0.9.0-beta.2 is beta software with a narrow tested compatibility 
 
 No compatibility should be inferred from a matching SOAP version alone. The supported-build matrix below is the published compatibility contract; raw validation captures and internal research fixtures are not part of the runtime distribution.
 
-Tekmyster WSUS for Linux is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.
+Tekmyster WSUS is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.
