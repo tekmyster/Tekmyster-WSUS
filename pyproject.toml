@@ -44,7 +44,7 @@ classifiers = [
 dev = [
   "httpx2==2.7.0",
   "pytest==9.1.1",
-  "hypothesis==6.156.4",
+  "hypothesis==6.161.2",
   "ruff==0.15.20",
   "mypy==2.3.0",
   "pip-audit==2.10.1",
