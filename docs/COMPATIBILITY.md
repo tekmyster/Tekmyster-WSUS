@@ -1,6 +1,6 @@
 # Compatibility
 
-Tekmyster WSUS 0.9.0-beta.3 is beta software with a narrow tested compatibility boundary. Unknown means untested, not failed.
+Tekmyster WSUS 0.9.0-beta.4 is beta software with a narrow tested compatibility boundary. Unknown means untested, not failed.
 
 ## Validated Matrix
 

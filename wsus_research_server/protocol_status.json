@@ -1,7 +1,7 @@
 {
   "schema_version": "tekmyster-wsus-protocol-status-v2",
-  "last_updated": "2026-07-24",
-  "product_version": "0.9.0-beta.3",
+  "last_updated": "2026-07-31",
+  "product_version": "0.9.0-beta.4",
   "compatibility_claim": "controlled-six-build-beta",
   "end_to_end_result": {
     "operating_system": "Windows Server 2019 Datacenter",

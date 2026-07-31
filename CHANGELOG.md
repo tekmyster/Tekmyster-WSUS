@@ -6,6 +6,16 @@ This project has not published a stable release yet.
 
 No unreleased changes.
 
+## 0.9.0-beta.4 - 2026-07-31
+
+- Added a Compose TLS bootstrap service that generates distinct evaluation-only
+  WSUS and administrative certificate pairs on first startup without baking
+  private keys into the image.
+- Corrected the manual development-certificate script to emit all four
+  filenames expected by the container configuration.
+- Documented automatic evaluation certificates and the production path for
+  supplied, read-only certificate mounts.
+
 ## 0.9.0-beta.3 - 2026-07-24
 
 - Corrected the product identity to describe Tekmyster WSUS as a Windows-compatible WSUS server written in Python for non-Windows server platforms.

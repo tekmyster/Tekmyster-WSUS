@@ -1,3 +1,7 @@
+x-wsus-image: &wsus-image
+  image: ${WSUS_RESEARCH_IMAGE:-tekmyster-wsus-linux:local}
+  build: .
+
 services:
   postgres:
     image: postgres:17.10
@@ -17,14 +21,37 @@ services:
     security_opt:
       - no-new-privileges:true
 
+  tls-bootstrap:
+    <<: *wsus-image
+    command: ["python", "-m", "wsus_research_server.tls_bootstrap"]
+    restart: "no"
+    environment:
+      WSUS_RESEARCH_GENERATE_SELF_SIGNED_CERTS: ${WSUS_RESEARCH_GENERATE_SELF_SIGNED_CERTS:-true}
+      WSUS_RESEARCH_TLS_CERT: /app/certs/wsus.crt
+      WSUS_RESEARCH_TLS_KEY: /app/certs/wsus.key
+      WSUS_RESEARCH_TLS_DNS_NAME: ${WSUS_RESEARCH_TLS_DNS_NAME:-wsus-research.local}
+      WSUS_RESEARCH_ADMIN_TLS_CERT: /app/certs/admin.crt
+      WSUS_RESEARCH_ADMIN_TLS_KEY: /app/certs/admin.key
+      WSUS_RESEARCH_ADMIN_TLS_DNS_NAME: ${WSUS_RESEARCH_ADMIN_TLS_DNS_NAME:-localhost}
+    volumes:
+      - ${WSUS_RESEARCH_CERT_DIR:-certificates}:/app/certs:rw
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
   wsus-research-server:
-    image: ${WSUS_RESEARCH_IMAGE:-tekmyster-wsus-linux:local}
-    build: .
+    <<: *wsus-image
     restart: unless-stopped
     init: true
     depends_on:
       postgres:
         condition: service_healthy
+      tls-bootstrap:
+        condition: service_completed_successfully
     ports:
       - "8443:8443"
       - "127.0.0.1:8444:8444"
@@ -58,7 +85,7 @@ services:
     volumes:
       - content-data:/app/content:rw
       - sync-evidence:/app/work/synchronization:rw
-      - ${WSUS_RESEARCH_CERT_DIR:?set WSUS_RESEARCH_CERT_DIR}:/app/certs:ro
+      - ${WSUS_RESEARCH_CERT_DIR:-certificates}:/app/certs:ro
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001
@@ -78,3 +105,4 @@ volumes:
   postgres-data:
   content-data:
   sync-evidence:
+  certificates:

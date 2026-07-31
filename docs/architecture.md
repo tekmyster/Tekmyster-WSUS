@@ -29,7 +29,8 @@ Compose provides:
 - PostgreSQL volume.
 - Content volume.
 - Synchronization evidence volume.
-- Read-only certificate mount.
+- Persistent certificate volume with a constrained first-run bootstrap service.
+- Read-only certificate mount in the application service.
 
 ## Compatibility Boundary
 
