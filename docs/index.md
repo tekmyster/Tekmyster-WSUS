@@ -16,6 +16,6 @@ Start here:
 - [Troubleshooting](troubleshooting.md)
 - [Protocol notes](protocol-notes.md)
 
-Current release: **0.9.0-beta.3 (Beta)**. Controlled pilot use is appropriate within the documented compatibility boundary; production use as an enterprise update authority is not yet recommended until compatibility, security, migration, scale, and operations gates are broader and repeatable.
+Current release: **0.9.0-beta.4 (Beta)**. Controlled pilot use is appropriate within the documented compatibility boundary; production use as an enterprise update authority is not yet recommended until compatibility, security, migration, scale, and operations gates are broader and repeatable.
 
 Tekmyster WSUS is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Microsoft. Microsoft, Windows, Windows Server, Windows Update, and WSUS may be trademarks of Microsoft Corporation.

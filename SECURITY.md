@@ -1,6 +1,6 @@
 # Security Policy
 
-Tekmyster WSUS 0.9.0-beta.3 is beta software and is not yet recommended for unrestricted production use as an enterprise update authority.
+Tekmyster WSUS 0.9.0-beta.4 is beta software and is not yet recommended for unrestricted production use as an enterprise update authority.
 
 ## Supported Versions
 

@@ -27,8 +27,11 @@ Default Compose ports:
 - `WSUS_RESEARCH_TLS_CERT` and `WSUS_RESEARCH_TLS_KEY` configure the WSUS listener certificate and private key.
 - `WSUS_RESEARCH_ADMIN_TLS_CERT` and `WSUS_RESEARCH_ADMIN_TLS_KEY` configure the administrative API certificate and private key.
 - `WSUS_RESEARCH_CERT_DIR` is mounted into the container as `/app/certs`.
+- `WSUS_RESEARCH_GENERATE_SELF_SIGNED_CERTS=true` lets the Compose bootstrap service create evaluation-only certificate pairs when both files in a pair are absent.
+- `WSUS_RESEARCH_TLS_DNS_NAME` and `WSUS_RESEARCH_ADMIN_TLS_DNS_NAME` set the primary DNS names on automatically generated certificates.
 
-Keep private keys out of Git and out of container images.
+Keep private keys out of Git and out of container images. Use supplied,
+CA-issued certificates and disable self-signed generation for production.
 
 ## Authentication
 

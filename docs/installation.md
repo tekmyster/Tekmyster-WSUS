@@ -24,10 +24,29 @@ The compatibility package name is `wsus-research-server`. Use the branded `tekmy
 
 ```bash
 cp .env.example .env
+# Replace the example passwords, token pepper, and OIDC values in .env.
 docker compose up --build
 ```
 
 Edit `.env` first. Do not use example passwords, token peppers, certificate paths, or OIDC values on a real server.
+
+The first Compose startup automatically creates evaluation-only self-signed
+certificates in the persistent `certificates` volume. Set
+`WSUS_RESEARCH_TLS_DNS_NAME` to the hostname test clients will use before that
+first startup, then trust the generated WSUS certificate on those clients.
+Private keys are generated at container startup and are not included in the
+container image.
+
+For production certificates, create a host directory containing `wsus.crt`,
+`wsus.key`, `admin.crt`, and `admin.key`, then set:
+
+```dotenv
+WSUS_RESEARCH_CERT_DIR=./certs
+WSUS_RESEARCH_GENERATE_SELF_SIGNED_CERTS=false
+```
+
+The bootstrap service validates supplied certificate/key pairs and exits
+without modifying them. The server mounts the certificate directory read-only.
 
 ## Published Image Mode
 

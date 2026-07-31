@@ -4,7 +4,7 @@ An open-source, Windows-compatible WSUS server written in Python to run on Linux
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](pyproject.toml)
-[![Release: 0.9.0-beta.3](https://img.shields.io/badge/release-0.9.0--beta.3-blue.svg)](RELEASE.md)
+[![Release: 0.9.0-beta.4](https://img.shields.io/badge/release-0.9.0--beta.4-blue.svg)](RELEASE.md)
 
 Tekmyster WSUS is a Windows-compatible WSUS server written in Python so the server component can run on Linux, in containers, and on other non-Windows server platforms. It provides WSUS-compatible update services and Microsoft-style administration workflows for managed Windows computers without requiring the server itself to run on Windows Server.
 
@@ -12,7 +12,7 @@ The project currently focuses on protocol compatibility, controlled client valid
 
 ## Project Status
 
-**Status: Beta — 0.9.0-beta.3**
+**Status: Beta — 0.9.0-beta.4**
 
 Tekmyster WSUS has entered beta with a working Python service, PostgreSQL-backed persistence, Docker support, a management API, a Microsoft-style web administration console, and controlled Windows client compatibility evidence. The validated compatibility boundary is six exact Windows/WUA builds, with one authentic end-to-end update workflow on Windows Server 2019.
 
@@ -117,7 +117,7 @@ ghcr.io/<owner>/tekmyster-wsus-linux
 Container tags:
 
 - `latest` for the default branch.
-- Semantic release tags such as `v0.9.0-beta.3`.
+- Semantic release tags such as `v0.9.0-beta.4`.
 - Commit SHA tags for traceability.
 
 The container workflow builds on pull requests without publishing, and publishes only from trusted default-branch pushes or version tags. Do not bake certificates, passwords, tokens, database files, update content, reports, evidence, or lab artifacts into the image.
@@ -127,8 +127,18 @@ The container workflow builds on pull requests without publishing, and publishes
 Used by developers or testers who clone the repository and build locally:
 
 ```bash
+cp .env.example .env
+# Replace the example passwords, token pepper, and OIDC values in .env.
 docker compose up --build
 ```
+
+On first startup, the `tls-bootstrap` service creates separate evaluation-only
+self-signed certificates for the WSUS and administrative listeners in the
+`certificates` Docker volume. Certificate generation happens at container
+startup, not image build time, so private keys are never baked into the image.
+Set `WSUS_RESEARCH_TLS_DNS_NAME` to the hostname used by test clients before the
+first startup, and add the generated WSUS certificate to those clients' trusted
+root store.
 
 ### Published Image Mode
 
@@ -160,6 +170,11 @@ services:
       - ./sync-evidence:/app/work/synchronization
       - ./certs:/app/certs:ro
 ```
+
+For supplied certificates, place `wsus.crt`, `wsus.key`, `admin.crt`, and
+`admin.key` in the mounted directory, set `WSUS_RESEARCH_CERT_DIR=./certs`, and
+set `WSUS_RESEARCH_GENERATE_SELF_SIGNED_CERTS=false`. The Compose bootstrap
+service then validates the pairs without changing them.
 
 Container image updates do not replace database backups, content backups, migration planning, release-note review, or compatibility testing. Use staged updates for infrastructure that manages Windows endpoints.
 
