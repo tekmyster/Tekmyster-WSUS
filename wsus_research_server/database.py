@@ -63,6 +63,7 @@ _GENERATED_ID_TABLES = {
     "service_errors",
     "synchronization_runs",
     "test_groups",
+    "traffic_events",
     "update_content_files",
 }
 
