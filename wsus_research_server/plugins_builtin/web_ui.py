@@ -354,13 +354,22 @@ def ui_index(ctx: RequestContext) -> Response:
   <title>@@PRODUCT_NAME@@ Administration</title>
   <link rel="stylesheet" href="/ui/styles.css">
 </head>
-<body class="is-page-loading" aria-busy="true">
+<body class="is-page-loading" aria-busy="true" data-loading-animation="square-dance">
   <div id="page-loading" class="page-loading" role="status" aria-live="polite" aria-atomic="true" aria-label="Loading page">
     <div class="page-loading-content">
       <div class="page-loading-label">Loading<span class="page-loading-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></div>
-      <div class="page-loading-rings" aria-hidden="true">
+      <div class="loading-animation loading-square-dance" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="loading-animation loading-sliding-tiles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="loading-animation page-loading-rings" aria-hidden="true">
         <span class="loading-semicircle loading-semicircle-outer"></span>
         <span class="loading-semicircle loading-semicircle-inner"></span>
+      </div>
+      <div class="loading-animation loading-progress-tiles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
       </div>
     </div>
   </div>
@@ -379,6 +388,7 @@ def ui_index(ctx: RequestContext) -> Response:
       <a class="shell-link" id="background-activity" href="/ui/jobs">Jobs: idle</a>
       <button id="refresh" type="button">Refresh</button>
       <button id="connect-toggle" type="button" aria-expanded="false" aria-controls="connection-panel">Connection</button>
+      <button id="appearance-toggle" type="button" aria-expanded="false" aria-controls="appearance-panel">Appearance</button>
       <button id="workflow-toggle" type="button" aria-expanded="false" aria-controls="workflow-wizard">Workflow</button>
       <a class="shell-link" href="/ui/help">Help</a>
       <a class="shell-link" id="account-link" href="/ui/administration?section=users">Administrator</a>
@@ -443,6 +453,27 @@ def ui_index(ctx: RequestContext) -> Response:
       </form>
     </details>
     <p class="hint">Without Remember, the token is kept only for this browser tab. The token is never shown after entry.</p>
+  </aside>
+  <aside id="appearance-panel" class="connection-panel appearance-panel" aria-labelledby="appearance-heading" hidden>
+    <div class="panel-title">
+      <div>
+        <h2 id="appearance-heading">Loading Screen</h2>
+        <p class="hint">Choose the progress animation used while console pages load.</p>
+      </div>
+      <button id="appearance-close" type="button" aria-label="Close loading screen settings">Close</button>
+    </div>
+    <fieldset class="appearance-options">
+      <legend>Animation</legend>
+      <label><input type="radio" name="loading_animation" value="square-dance"> Windows Square Dance <span>Four blue panes shuffle and pulse around the Windows layout.</span></label>
+      <label><input type="radio" name="loading_animation" value="sliding-tiles"> Sliding Tiles <span>Four blue panes move one at a time through a sliding-puzzle sequence.</span></label>
+      <label><input type="radio" name="loading_animation" value="rings"> Rotating Rings <span>Classic counter-rotating blue progress rings.</span></label>
+      <label><input type="radio" name="loading_animation" value="progress-tiles"> Progress Tiles <span>Compact blue tiles pulse from left to right.</span></label>
+    </fieldset>
+    <div class="actions">
+      <button id="appearance-preview" type="button">Preview</button>
+      <button id="appearance-default" type="button">Restore Default</button>
+    </div>
+    <p class="hint">This preference is saved only in this browser.</p>
   </aside>
   <aside id="workflow-wizard" class="workflow-wizard" aria-labelledby="workflow-wizard-title" hidden>
     <div class="wizard-heading">
@@ -575,9 +606,9 @@ body.is-page-loading { overflow: hidden; }
 }
 .page-loading-label {
   color: var(--accent);
-  font-size: 27px;
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: .01em;
+  letter-spacing: 0;
 }
 .page-loading-dots { display: inline-block; min-width: 27px; text-align: left; }
 .page-loading-dots span {
@@ -587,7 +618,67 @@ body.is-page-loading { overflow: hidden; }
 }
 .page-loading-dots span:nth-child(2) { animation-delay: .16s; }
 .page-loading-dots span:nth-child(3) { animation-delay: .32s; }
+.loading-animation { display: none; }
+body[data-loading-animation="square-dance"] .loading-square-dance,
+body[data-loading-animation="sliding-tiles"] .loading-sliding-tiles,
+body[data-loading-animation="rings"] .page-loading-rings,
+body[data-loading-animation="progress-tiles"] .loading-progress-tiles { display: block; }
+.loading-square-dance {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.loading-square-dance span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  background: #0078d4;
+  animation: loading-square-path 2.8s infinite cubic-bezier(.45, 0, .55, 1), loading-square-pulse 1.4s infinite ease-in-out;
+  will-change: transform, background-color;
+}
+.loading-square-dance span:nth-child(2) { background: #106ebe; animation-delay: -.7s; }
+.loading-square-dance span:nth-child(3) { background: #2b88d8; animation-delay: -1.4s; }
+.loading-square-dance span:nth-child(4) { background: #005a9e; animation-delay: -2.1s; }
+.loading-sliding-tiles {
+  position: relative;
+  width: 98px;
+  height: 64px;
+}
+.loading-sliding-tiles span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  background: #0078d4;
+  animation-duration: 6.4s, 1.5s;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1), ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  will-change: transform, background-color;
+}
+.loading-sliding-tiles span:nth-child(1) { animation-name: loading-slide-a, loading-square-pulse; animation-delay: 0s, 0s; }
+.loading-sliding-tiles span:nth-child(2) { animation-name: loading-slide-b, loading-square-pulse; animation-delay: 0s, -.375s; }
+.loading-sliding-tiles span:nth-child(3) { animation-name: loading-slide-c, loading-square-pulse; animation-delay: 0s, -.75s; }
+.loading-sliding-tiles span:nth-child(4) { animation-name: loading-slide-d, loading-square-pulse; animation-delay: 0s, -1.125s; }
 .page-loading-rings { position: relative; width: 86px; height: 86px; }
+.loading-progress-tiles {
+  width: 92px;
+  height: 24px;
+  white-space: nowrap;
+}
+.loading-progress-tiles span {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 4px 3px;
+  background: #0f6cbd;
+  animation: loading-tile-pulse 1.2s infinite ease-in-out;
+}
+.loading-progress-tiles span:nth-child(2) { animation-delay: .14s; background: #1976c9; }
+.loading-progress-tiles span:nth-child(3) { animation-delay: .28s; background: #2b88d8; }
+.loading-progress-tiles span:nth-child(4) { animation-delay: .42s; background: #5b9bd5; }
 .loading-semicircle {
   position: absolute;
   left: 50%;
@@ -615,6 +706,48 @@ body.is-page-loading { overflow: hidden; }
 @keyframes loading-period {
   0%, 70%, 100% { opacity: .18; transform: translateY(0); }
   35% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes loading-square-path {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(34px, 0); }
+  50% { transform: translate(34px, 34px); }
+  75% { transform: translate(0, 34px); }
+}
+@keyframes loading-square-pulse {
+  0%, 100% { background-color: #005a9e; }
+  50% { background-color: #69b9f3; }
+}
+@keyframes loading-slide-a {
+  0%, 6.25% { transform: translate(0, 0); }
+  12.5%, 31.25% { transform: translate(34px, 0); }
+  37.5%, 62.5% { transform: translate(68px, 0); }
+  68.75%, 87.5% { transform: translate(34px, 0); }
+  93.75%, 100% { transform: translate(0, 0); }
+}
+@keyframes loading-slide-b {
+  0% { transform: translate(34px, 0); }
+  6.25%, 25% { transform: translate(68px, 0); }
+  31.25%, 68.75% { transform: translate(68px, 34px); }
+  75%, 93.75% { transform: translate(68px, 0); }
+  100% { transform: translate(34px, 0); }
+}
+@keyframes loading-slide-c {
+  0%, 18.75% { transform: translate(68px, 34px); }
+  25%, 43.75% { transform: translate(34px, 34px); }
+  50% { transform: translate(0, 34px); }
+  56.25%, 75% { transform: translate(34px, 34px); }
+  81.25%, 100% { transform: translate(68px, 34px); }
+}
+@keyframes loading-slide-d {
+  0%, 12.5% { transform: translate(34px, 34px); }
+  18.75%, 37.5% { transform: translate(0, 34px); }
+  43.75%, 56.25% { transform: translate(0, 0); }
+  62.5%, 81.25% { transform: translate(0, 34px); }
+  87.5%, 100% { transform: translate(34px, 34px); }
+}
+@keyframes loading-tile-pulse {
+  0%, 70%, 100% { opacity: .35; transform: scale(.78); }
+  35% { opacity: 1; transform: scale(1); }
 }
 @keyframes loading-clockwise {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -741,6 +874,27 @@ h3 { font-size: 15px; }
   padding: var(--space-3);
 }
 .connection-panel[hidden] { display: none; }
+.appearance-panel { width: min(430px, calc(100vw - 32px)); }
+.appearance-options {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+}
+.appearance-options legend { margin-left: 8px; padding: 0 4px; font-weight: 600; }
+.appearance-options label {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  column-gap: 7px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.appearance-options label:last-child { border-bottom: 0; }
+.appearance-options label:hover { background: var(--accent-soft); }
+.appearance-options input { grid-row: 1 / span 2; align-self: start; margin: 2px 0 0; }
+.appearance-options span { color: var(--muted); font-size: 12px; }
 .workflow-wizard {
   position: fixed;
   right: 16px;
@@ -1467,12 +1621,30 @@ code, .json { font-family: Consolas, ui-monospace, monospace; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-  /* The loading indicator is essential progress feedback and remains animated even when
-     Windows disables decorative motion. All other transitions continue to respect the
-     operating-system reduced-motion preference. */
+  /* Keep essential progress feedback while replacing spatial movement with a gentle pulse. */
   .page-loading-dots span { animation-duration: 1.2s !important; animation-iteration-count: infinite !important; }
   .loading-semicircle-outer { animation-duration: 1.15s !important; animation-iteration-count: infinite !important; }
   .loading-semicircle-inner { animation-duration: .82s !important; animation-iteration-count: infinite !important; }
+  .loading-square-dance span {
+    animation-name: loading-square-pulse !important;
+    animation-duration: 1.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .loading-square-dance span:nth-child(1) { transform: translate(0, 0) !important; }
+  .loading-square-dance span:nth-child(2) { transform: translate(34px, 0) !important; }
+  .loading-square-dance span:nth-child(3) { transform: translate(34px, 34px) !important; }
+  .loading-square-dance span:nth-child(4) { transform: translate(0, 34px) !important; }
+  .loading-sliding-tiles { width: 64px; }
+  .loading-sliding-tiles span {
+    animation-name: loading-square-pulse !important;
+    animation-duration: 1.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .loading-sliding-tiles span:nth-child(1) { transform: translate(0, 0) !important; }
+  .loading-sliding-tiles span:nth-child(2) { transform: translate(34px, 0) !important; }
+  .loading-sliding-tiles span:nth-child(3) { transform: translate(34px, 34px) !important; }
+  .loading-sliding-tiles span:nth-child(4) { transform: translate(0, 34px) !important; }
+  .loading-progress-tiles span { animation-duration: 1.8s !important; animation-iteration-count: infinite !important; }
 }
 """
     return Response(
@@ -1533,14 +1705,43 @@ const contextMenu = $("context-menu");
 const dialogBackdrop = $("dialog-backdrop");
 const dialogForm = $("dialog-form");
 const pageLoading = $("page-loading");
+const appearancePanel = $("appearance-panel");
 const workflowWizard = $("workflow-wizard");
+const loadingAnimationStorageKey = "wsusLoadingAnimation";
+const loadingAnimations = new Set(["square-dance", "sliding-tiles", "rings", "progress-tiles"]);
 let activeDialog = null;
 let dialogReturnFocus = null;
+let loadingPreviewTimer = null;
 new MutationObserver(() => enhanceAccessibility()).observe(view, { childList: true, subtree: true });
 tokenInput.value = state.token;
 rememberToken.checked = Boolean(localStorage.getItem("wsusResearchAdminToken"));
+applyLoadingAnimation(localStorage.getItem(loadingAnimationStorageKey) || "square-dance", false);
 updateConnectionState();
 renderWorkflowWizard();
+
+function applyLoadingAnimation(value, persist = true) {
+  const animation = loadingAnimations.has(value) ? value : "square-dance";
+  document.body.dataset.loadingAnimation = animation;
+  appearancePanel.querySelectorAll('input[name="loading_animation"]').forEach((input) => { input.checked = input.value === animation; });
+  if (persist) localStorage.setItem(loadingAnimationStorageKey, animation);
+  return animation;
+}
+
+function toggleAppearancePanel(show) {
+  appearancePanel.hidden = !show;
+  $("appearance-toggle").setAttribute("aria-expanded", show ? "true" : "false");
+  if (show) {
+    toggleConnectionPanel(false);
+    appearancePanel.querySelector('input[name="loading_animation"]:checked')?.focus();
+  }
+}
+
+function previewLoadingAnimation() {
+  window.clearTimeout(loadingPreviewTimer);
+  toggleAppearancePanel(false);
+  showPageLoading();
+  loadingPreviewTimer = window.setTimeout(() => hidePageLoading(), 2600);
+}
 
 function showPageLoading() {
   pageLoading.hidden = false;
@@ -1602,6 +1803,13 @@ function selectWorkflowStep(index, navigateToStep = true) {
 
 $("workflow-wizard-close").addEventListener("click", closeWorkflowWizard);
 $("workflow-toggle").addEventListener("click", () => state.workflowWizardActive ? closeWorkflowWizard() : openWorkflowWizard());
+$("appearance-toggle").addEventListener("click", () => toggleAppearancePanel(appearancePanel.hidden));
+$("appearance-close").addEventListener("click", () => toggleAppearancePanel(false));
+$("appearance-preview").addEventListener("click", previewLoadingAnimation);
+$("appearance-default").addEventListener("click", () => applyLoadingAnimation("square-dance"));
+appearancePanel.querySelectorAll('input[name="loading_animation"]').forEach((input) => {
+  input.addEventListener("change", () => applyLoadingAnimation(input.value));
+});
 $("workflow-wizard-back").addEventListener("click", () => selectWorkflowStep(state.workflowWizardStep - 1));
 $("workflow-wizard-open").addEventListener("click", () => navigate(workflowSteps[state.workflowWizardStep].href));
 $("workflow-wizard-next").addEventListener("click", () => {
@@ -1752,6 +1960,10 @@ $("connect-toggle").addEventListener("click", () => toggleConnectionPanel(connec
 $("connection-close").addEventListener("click", () => toggleConnectionPanel(false));
 
 function toggleConnectionPanel(show) {
+  if (show && appearancePanel) {
+    appearancePanel.hidden = true;
+    $("appearance-toggle").setAttribute("aria-expanded", "false");
+  }
   connectionPanel.hidden = !show;
   $("connect-toggle").setAttribute("aria-expanded", show ? "true" : "false");
   if (show) tokenInput.focus();
@@ -1882,6 +2094,7 @@ window.addEventListener("popstate", () => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !contextMenu.hidden) closeContextMenu();
   if (event.key === "Escape" && !connectionPanel.hidden) toggleConnectionPanel(false);
+  if (event.key === "Escape" && !appearancePanel.hidden) toggleAppearancePanel(false);
   if (event.key === "Escape" && !dialogBackdrop.hidden) closeDialog(null);
   if (event.key === "F5") { event.preventDefault(); renderCurrent(); }
   if ((event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) && event.target.closest?.("tr[data-href], .tree-node")) {
