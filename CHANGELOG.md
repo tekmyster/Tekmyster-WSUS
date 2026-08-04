@@ -4,7 +4,11 @@ This project has not published a stable release yet.
 
 ## Unreleased
 
-No unreleased changes.
+- Replaced the default WebUI loading indicator with a four-pane Windows-style
+  blue square dance and sequential pulse animation.
+- Added browser-persisted loading-screen settings with square dance, sliding
+  tiles, rotating rings, progress tiles, live preview, restore-default, and
+  reduced-motion behavior.
 
 ## 0.9.0-beta.4 - 2026-07-31
 
