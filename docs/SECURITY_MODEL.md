@@ -8,6 +8,13 @@ signature, issuer, audience, expiry, issued-at, subject, and mapped groups/roles
 credential policy are delegated to the identity provider. Automation tokens are randomly
 generated, peppered/HMAC-stored, scoped, expirable, revocable, and shown once.
 
+Local authentication has no vendor-supplied user name or password. A new
+deployment can create exactly one initial local Global Administrator through a
+rate-limited setup endpoint protected by an operator-generated secret of at
+least 32 characters. The secret is constant-time compared and never persisted
+to the database; the database setup-state record and first administrator row
+make the operation one-time. Operators remove the setup secret after enrollment.
+
 Active Directory authentication is an alternative to OIDC. It requires LDAPS; production mode
 requires certificate validation. A read-only service bind locates the user, a second bind verifies
 the supplied credential, and mapped AD group DNs grant application roles. The password is neither
@@ -24,7 +31,7 @@ write a `scoped-authorization` denial event. Global Administrator bypasses resou
 
 | Threat | Controls | Remaining work |
 |---|---|---|
-| Unauthorized administration | OIDC, RBAC, TLS, rate limits, production bootstrap prohibition | Browser PKCE/session and IdP integration matrix |
+| Unauthorized administration | One-time token-protected local enrollment, OIDC/AD options, RBAC, TLS, rate limits, production bootstrap prohibition | Browser PKCE/session and IdP integration matrix |
 | Actor spoofing | Server derives actor from authenticated principal | Remove deprecated actor fields from next API version |
 | Malicious XML/capture data | DTD/entity rejection, size bounds, privileged raw access, redaction | Parser fuzzing and external security review |
 | Arbitrary outbound fetch/SSRF | Explicit upstream, host/port allowlists, validated TLS, bounded responses, prevalidated redirects | DNS pinning policy and egress firewall guidance |

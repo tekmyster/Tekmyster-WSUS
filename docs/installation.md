@@ -24,11 +24,19 @@ The compatibility package name is `wsus-research-server`. Use the branded `tekmy
 
 ```bash
 cp .env.example .env
-# Replace the example passwords, token pepper, and OIDC values in .env.
+# Replace the database password and token pepper, and generate a unique
+# WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN.
 docker compose up --build
 ```
 
 Edit `.env` first. Do not use example passwords, token peppers, certificate paths, or OIDC values on a real server.
+
+The default Compose authentication mode is `local`. Open
+`https://<server>:8443/ui/`, select **Connection**, and complete the first-run
+administrator form with the one-time setup token and the credentials you want
+for the first local Global Administrator. The project does not ship a default
+user name or password. Remove the setup token from `.env` and recreate the
+server container after the account is created.
 
 The first Compose startup automatically creates evaluation-only self-signed
 certificates in the persistent `certificates` volume. Set

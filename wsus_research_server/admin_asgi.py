@@ -63,20 +63,6 @@ def build_admin_app(services: Services) -> FastAPI:
                 authenticated=principal is not None,
             )
 
-        if request.method == "POST" and request.url.path in {
-            "/api/v1/auth/ad/login",
-            "/api/v1/auth/local/login",
-        }:
-            request.state.correlation_id = correlation_id
-            request.state.incoming_correlation_id = request.headers.get("x-correlation-id")
-            request.state.principal = None
-            request.state.required_permission = "public:login"
-            response = await call_next(request)
-            response.headers["X-Correlation-ID"] = correlation_id
-            response.headers["X-Content-Type-Options"] = "nosniff"
-            record_traffic(response.status_code)
-            return response
-
         if not rate_limiter.allow(client_address):
             services.store.audit(
                 "admin-rate-limit",
@@ -90,6 +76,27 @@ def build_admin_app(services: Services) -> FastAPI:
                 status_code=429,
                 headers={"Retry-After": "60"},
             )
+            response.headers["X-Correlation-ID"] = correlation_id
+            response.headers["X-Content-Type-Options"] = "nosniff"
+            record_traffic(response.status_code)
+            return response
+        public_permission = None
+        if request.method == "POST" and request.url.path in {
+            "/api/v1/auth/ad/login",
+            "/api/v1/auth/local/login",
+        }:
+            public_permission = "public:login"
+        elif request.url.path == "/api/v1/auth/initial-setup" and request.method in {
+            "GET",
+            "POST",
+        }:
+            public_permission = "public:initial-setup"
+        if public_permission:
+            request.state.correlation_id = correlation_id
+            request.state.incoming_correlation_id = request.headers.get("x-correlation-id")
+            request.state.principal = None
+            request.state.required_permission = public_permission
+            response = await call_next(request)
             response.headers["X-Correlation-ID"] = correlation_id
             response.headers["X-Content-Type-Options"] = "nosniff"
             record_traffic(response.status_code)

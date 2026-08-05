@@ -211,6 +211,11 @@ class ResearchRequestHandler(BaseHTTPRequestHandler):
             request_path = urlparse(self.path).path
             if request_path == "/ui-api/v1/bootstrap-token":
                 return None
+            if (
+                request_path == "/ui-api/v1/auth/initial-setup"
+                and self.command in {"GET", "POST"}
+            ):
+                return None
             if request_path in {"/ui-api/v1/auth/ad/login", "/ui-api/v1/auth/local/login"} and self.command == "POST":
                 return None
             if request_path.startswith("/ui-api/"):
@@ -236,6 +241,11 @@ class ResearchRequestHandler(BaseHTTPRequestHandler):
     ) -> Response | None:
         services: Services = self.server.services
         request_path = urlparse(self.path).path
+        if (
+            request_path == "/api/v1/auth/initial-setup"
+            and self.command in {"GET", "POST"}
+        ):
+            return None
         if request_path in {"/api/v1/auth/ad/login", "/api/v1/auth/local/login"} and self.command == "POST":
             return None
         supplied = headers.get("Authorization", "")

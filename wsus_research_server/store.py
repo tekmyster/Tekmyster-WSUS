@@ -23,8 +23,8 @@ from xml.etree import ElementTree
 from .database import INTEGRITY_ERRORS, BufferedResult, CompatRow, DatabaseConnection
 from .migrations import migration_active, upgrade_database
 
-STORE_SCHEMA_VERSION = 22
-STORE_MIGRATION_REVISION = "0022_group_policy_guards"
+STORE_SCHEMA_VERSION = 23
+STORE_MIGRATION_REVISION = "0023_initial_admin_setup"
 RELATIONSHIP_METADATA_BATCH_SIZE = 25
 RELATIONSHIP_UPDATE_BATCH_SIZE = 500
 
@@ -304,6 +304,12 @@ class Store:
                     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                     UNIQUE(identity_type, username)
+                );
+
+                CREATE TABLE IF NOT EXISTS auth_setup_state (
+                    setup_key TEXT PRIMARY KEY,
+                    completed_by TEXT NOT NULL,
+                    completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 );
 
                 CREATE TABLE IF NOT EXISTS auth_api_tokens (
@@ -8475,6 +8481,58 @@ class Store:
                 "SELECT * FROM auth_administrators ORDER BY LOWER(display_name), LOWER(username)"
             ).fetchall()
         return [self._administrator_payload(row) for row in rows]
+
+    def has_administrators(self) -> bool:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT 1 FROM auth_administrators LIMIT 1"
+            ).fetchone()
+        return row is not None
+
+    def initialize_local_administrator(self, data: dict[str, Any]) -> dict[str, Any] | None:
+        username = str(data["username"]).strip().casefold()
+        display_name = str(data["display_name"]).strip()
+        if not username or not display_name:
+            raise ValueError("administrator user name and display name are required")
+        subject = f"local:{username}"
+        password_hash = _hash_local_password(str(data["password"]))
+        roles = ["Global Administrator"]
+        try:
+            with self._lock, self._conn:
+                if self._conn.execute(
+                    "SELECT 1 FROM auth_administrators LIMIT 1"
+                ).fetchone() is not None:
+                    return None
+                self._conn.execute(
+                    "INSERT INTO auth_setup_state (setup_key, completed_by) VALUES (?, ?)",
+                    ("initial-administrator", subject),
+                )
+                self._conn.execute(
+                    """INSERT INTO auth_administrators
+                       (subject, identity_type, username, display_name, password_hash, roles_json, enabled, created_by)
+                       VALUES (?, 'local', ?, ?, ?, ?, 1, ?)""",
+                    (
+                        subject,
+                        username,
+                        display_name,
+                        password_hash,
+                        json.dumps(roles),
+                        "initial-setup",
+                    ),
+                )
+                self._conn.execute(
+                    """INSERT INTO auth_principals
+                       (subject, display_name, auth_method, roles_json, disabled)
+                       VALUES (?, ?, 'local-account', ?, 0)""",
+                    (subject, display_name, json.dumps(roles)),
+                )
+                row = self._conn.execute(
+                    "SELECT * FROM auth_administrators WHERE subject = ?", (subject,)
+                ).fetchone()
+        except INTEGRITY_ERRORS:
+            return None
+        assert row is not None
+        return self._administrator_payload(row)
 
     def get_administrator(self, subject: str) -> dict[str, Any] | None:
         with self._lock:

@@ -26,6 +26,6 @@ Helpful report details:
 - Do not expose the service to the public Internet.
 - Restrict the WSUS-compatible listener to controlled client networks.
 - Keep the administrative API restricted to administrators, localhost, VPN, or private management networks.
-- Treat raw SOAP captures, reports, database files, `.env`, TLS keys, OIDC settings, and API token material as sensitive.
+- Treat raw SOAP captures, reports, database files, `.env`, TLS keys, initial administrator setup tokens, OIDC settings, and API token material as sensitive.
 
 See [docs/SECURITY.md](docs/SECURITY.md) and [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md) for implementation details and known risks.

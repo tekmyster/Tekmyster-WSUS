@@ -30,7 +30,7 @@ Beta open-source WSUS-compatible update service. Do not expose it to the public 
 
 ## Secrets
 
-Credentials, `.env`, TLS private keys, database dumps, raw evidence, OIDC settings, API tokens, and API token pepper values must not be committed to GitHub or baked into container images.
+Credentials, `.env`, TLS private keys, database dumps, raw evidence, initial administrator setup tokens, OIDC settings, API tokens, and API token pepper values must not be committed to GitHub or baked into container images.
 
 The web console stores a supplied token in browser local storage. Use it only from a controlled workstation profile and select Forget after use. This is suitable for the current private prototype workflow, not a complete production session model.
 

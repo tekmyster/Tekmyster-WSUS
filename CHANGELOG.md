@@ -4,6 +4,10 @@ This project has not published a stable release yet.
 
 ## Unreleased
 
+- Added a one-time, token-protected first-run WebUI flow that creates the first
+  local Global Administrator without shipping default credentials.
+- Made local administrator authentication the default Compose onboarding mode;
+  OIDC and Active Directory remain available for managed identity deployments.
 - Replaced the default WebUI loading indicator with a four-pane Windows-style
   blue square dance and sequential pulse animation.
 - Added browser-persisted loading-screen settings with square dance, sliding

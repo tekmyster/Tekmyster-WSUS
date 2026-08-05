@@ -165,8 +165,10 @@ class AuthenticationService:
             principal = self._authenticate_directory_session(token)
         elif self.settings.auth_mode == "bootstrap":
             principal = self._authenticate_bootstrap(token)
-        else:
+        elif self.settings.auth_mode == "oidc":
             principal = self._authenticate_oidc(token)
+        else:
+            raise AuthenticationError("invalid bearer token")
         principal = self._apply_resource_scope(principal)
         self.store.record_authenticated_principal(
             principal.subject,

@@ -2,7 +2,7 @@
 
 The canonical machine-readable contract is `GET /api/openapi.json`. Production APIs use the
 `/api/v1` prefix and bearer authentication. OIDC access tokens and `wsusr_` automation tokens are
-supported; AD-backed `wsusa_` sessions are supported when LDAPS integration is enabled; the lab
+supported; local and AD-backed `wsusa_` sessions are supported; the lab
 bootstrap token is forbidden in production.
 
 ## Conventions
@@ -18,7 +18,7 @@ bootstrap token is forbidden in production.
 
 ## Resource Groups
 
-- Identity: `/auth/me`, `/auth/roles`, `/auth/tokens`, `POST /auth/ad/login`
+- Identity: `/auth/me`, `/auth/roles`, `/auth/tokens`, one-time `/auth/initial-setup`, and local/AD login exchanges
 - Directory: `/directory/status`, `/directory/sync`, `/directory/tree`, paginated
   `/directory/computers`, `/directory/non-domain-clients`, and onboarding dry-run/commit
 - Scoped administration: `/admin/scopes` and `/admin/scopes/{id}`

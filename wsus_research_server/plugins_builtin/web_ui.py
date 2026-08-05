@@ -55,6 +55,8 @@ def register(registry) -> None:
 
     registry.add_route("GET", "/ui-api/v1/bootstrap-token", ui_bootstrap_token, "web_ui")
     _alias(registry, "GET", "/ui-api/v1/auth/me", rest_api.auth_me)
+    _alias(registry, "GET", "/ui-api/v1/auth/initial-setup", rest_api.auth_initial_setup_status)
+    _alias(registry, "POST", "/ui-api/v1/auth/initial-setup", rest_api.auth_initial_setup)
     _alias(registry, "POST", "/ui-api/v1/auth/ad/login", rest_api.auth_ad_login)
     _alias(registry, "POST", "/ui-api/v1/auth/local/login", rest_api.auth_local_login)
     _alias(registry, "GET", "/ui-api/v1/auth/roles", rest_api.auth_roles)
@@ -436,6 +438,19 @@ def ui_index(ctx: RequestContext) -> Response:
       <button type="submit" class="primary">Connect</button>
       <button type="button" id="forget-token">Forget</button>
     </form>
+    <details id="initial-setup-method" class="auth-method" hidden>
+      <summary>Complete first-run administrator setup</summary>
+      <form id="initial-setup-form" class="form-grid">
+        <p class="hint">Enter the one-time setup token from the server configuration, then create the first local administrator. The setup endpoint closes after this account is created.</p>
+        <label class="form-row">One-time setup token <input name="setup_token" type="password" autocomplete="off" required></label>
+        <label class="form-row">User name <input name="username" autocomplete="username" required></label>
+        <label class="form-row">Display name <input name="display_name" autocomplete="name" required></label>
+        <label class="form-row">Password <input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+        <label class="form-row">Confirm password <input name="password_confirm" type="password" autocomplete="new-password" minlength="12" required></label>
+        <p id="initial-setup-unavailable" class="status bad" hidden>Set WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN on the server and restart the service before completing setup.</p>
+        <div class="actions"><button type="submit" class="primary">Create administrator</button></div>
+      </form>
+    </details>
     <details class="auth-method">
       <summary>Sign in with a local administrator account</summary>
       <form id="local-login-form" class="form-grid">
@@ -865,6 +880,8 @@ h3 { font-size: 15px; }
   right: 16px;
   z-index: 8;
   width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - var(--topbar-height) - 24px);
+  overflow-y: auto;
   display: grid;
   gap: 12px;
   background: var(--panel);
@@ -1667,6 +1684,7 @@ const workflowSteps = [
 const storedWorkflowStep = Number(sessionStorage.getItem("wsusWorkflowStep") || 0);
 const state = {
   token: sessionStorage.getItem("wsusResearchAdminToken") || localStorage.getItem("wsusResearchAdminToken") || "",
+  initialSetup: { required: false, available: false },
   route: "overview",
   selectedUpdates: new Set(),
   downloadOverrides: new Map(),
@@ -1700,6 +1718,7 @@ const toastRegion = $("toasts");
 const tokenInput = $("token");
 const rememberToken = $("remember-token");
 const connectionPanel = $("connection-panel");
+const initialSetupMethod = $("initial-setup-method");
 const connectionState = $("connection-state");
 const contextMenu = $("context-menu");
 const dialogBackdrop = $("dialog-backdrop");
@@ -1878,6 +1897,50 @@ $("token-form").addEventListener("submit", (event) => {
   renderCurrent();
 });
 
+$("initial-setup-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = form.querySelector('button[type="submit"]');
+  const payload = Object.fromEntries(new FormData(form).entries());
+  if (payload.password !== payload.password_confirm) {
+    setStatus("The administrator passwords do not match.", "bad");
+    form.querySelector('input[name="password_confirm"]').value = "";
+    return;
+  }
+  delete payload.password_confirm;
+  submit.disabled = true;
+  try {
+    const response = await fetch("/ui-api/v1/auth/initial-setup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+    });
+    const result = await response.json();
+    if (!response.ok) throw new ApiError(result.error || "Initial administrator setup failed", response.status, result);
+    state.token = result.access_token || "";
+    state.initialSetup = { required: false, available: false };
+    sessionStorage.setItem("wsusResearchAdminToken", state.token);
+    localStorage.removeItem("wsusResearchAdminToken");
+    rememberToken.checked = false;
+    tokenInput.value = "";
+    initialSetupMethod.hidden = true;
+    form.reset();
+    $("account-link").textContent = result.principal?.display_name || result.principal?.subject || "Administrator";
+    toggleConnectionPanel(false);
+    updateConnectionState();
+    setStatus("Initial administrator created. Remove the one-time setup token from the server configuration.", "ok");
+    await renderCurrent();
+  } catch (error) {
+    form.querySelector('input[name="setup_token"]').value = "";
+    form.querySelector('input[name="password"]').value = "";
+    form.querySelector('input[name="password_confirm"]').value = "";
+    setStatus(error.message || "Initial administrator setup failed.", "bad");
+  } finally {
+    submit.disabled = false;
+  }
+});
+
 $("ad-login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -1966,7 +2029,11 @@ function toggleConnectionPanel(show) {
   }
   connectionPanel.hidden = !show;
   $("connect-toggle").setAttribute("aria-expanded", show ? "true" : "false");
-  if (show) tokenInput.focus();
+  if (show) {
+    const setupToken = initialSetupMethod.querySelector('input[name="setup_token"]');
+    if (state.initialSetup.required && setupToken) setupToken.focus();
+    else tokenInput.focus();
+  }
 }
 
 function updateConnectionState(kind = "") {
@@ -2211,6 +2278,20 @@ async function refreshLocalToken() {
   sessionStorage.setItem("wsusResearchAdminToken", state.token);
   updateConnectionState();
   return Boolean(state.token);
+}
+
+async function refreshInitialSetupState() {
+  const response = await fetch("/ui-api/v1/auth/initial-setup", { cache: "no-store" });
+  if (!response.ok) throw new Error("initial setup status unavailable");
+  const payload = await response.json();
+  state.initialSetup = {
+    required: Boolean(payload.setup_required),
+    available: Boolean(payload.setup_available),
+  };
+  initialSetupMethod.hidden = !state.initialSetup.required;
+  initialSetupMethod.open = state.initialSetup.required;
+  $("initial-setup-unavailable").hidden = state.initialSetup.available;
+  return state.initialSetup;
 }
 
 function qs(params) {
@@ -2998,7 +3079,10 @@ async function renderCurrent() {
   setActiveNav(state.route);
   view.setAttribute("aria-busy", "true");
   if (!state.token && state.route !== "help") {
-    view.innerHTML = pageHeader("Console Locked", "Paste the admin bearer token to load console data.") + remoteTokenHelp();
+    const lockedMessage = state.initialSetup.required
+      ? "Create the first local administrator to unlock the console."
+      : "Sign in or paste an authorized administration token to load console data.";
+    view.innerHTML = pageHeader("Console Locked", lockedMessage) + remoteTokenHelp();
     toggleConnectionPanel(true);
     bindStateActions();
     view.setAttribute("aria-busy", "false");
@@ -6934,11 +7018,27 @@ async function renderSystem() {
 
 async function bootstrapLocalToken() {
   showPageLoading();
-  if (state.token) {
-    renderCurrent();
-    return;
-  }
   try {
+    const setup = await refreshInitialSetupState();
+    if (setup.required) {
+      state.token = "";
+      tokenInput.value = "";
+      sessionStorage.removeItem("wsusResearchAdminToken");
+      localStorage.removeItem("wsusResearchAdminToken");
+      rememberToken.checked = false;
+      updateConnectionState("bad");
+      setStatus(
+        setup.available
+          ? "Complete first-run administrator setup."
+          : "Configure a one-time initial administrator setup token on the server."
+      );
+      renderCurrent();
+      return;
+    }
+    if (state.token) {
+      renderCurrent();
+      return;
+    }
     setStatus(canBootstrapLocal() ? "Linking local UI session..." : "Checking whether this browser can use local bootstrap...");
     const linked = await refreshLocalToken();
     if (!linked) throw new Error("bootstrap token unavailable");

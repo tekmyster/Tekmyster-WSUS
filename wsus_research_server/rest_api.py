@@ -76,6 +76,7 @@ from .schemas import (
     GroupPolicyRollbackRequest,
     HostIdentityAction,
     HostUpdateStateWrite,
+    InitialAdministratorSetup,
     LocalLogin,
     ManagementApprovalRequest,
     ManagementGroupCreate,
@@ -126,6 +127,8 @@ def register(registry) -> None:
     registry.add_route("GET", "/api/v1/developer/routes", developer_routes, "admin_api")
     registry.add_route("GET", "/api/v1/developer/openapi", developer_openapi, "admin_api")
     registry.add_route("GET", "/api/v1/auth/me", auth_me, "admin_api")
+    registry.add_route("GET", "/api/v1/auth/initial-setup", auth_initial_setup_status, "admin_api")
+    registry.add_route("POST", "/api/v1/auth/initial-setup", auth_initial_setup, "admin_api")
     registry.add_route("POST", "/api/v1/auth/ad/login", auth_ad_login, "admin_api")
     registry.add_route("POST", "/api/v1/auth/local/login", auth_local_login, "admin_api")
     registry.add_route("GET", "/api/v1/auth/roles", auth_roles, "admin_api")
@@ -593,11 +596,15 @@ def developer_routes(ctx: RequestContext) -> Response:
     }
     items = []
     for (method, path), handler in registry.routes.items():
-        permission = (
-            "public:login"
-            if method == "POST" and path in {"/api/v1/auth/ad/login", "/api/v1/auth/local/login"}
-            else permission_for_request(method, path)
-        )
+        if method == "POST" and path in {
+            "/api/v1/auth/ad/login",
+            "/api/v1/auth/local/login",
+        }:
+            permission = "public:login"
+        elif path == "/api/v1/auth/initial-setup":
+            permission = "public:initial-setup"
+        else:
+            permission = permission_for_request(method, path)
         items.append(
             {
                 "method": method,
@@ -723,6 +730,101 @@ def auth_ad_login(ctx: RequestContext) -> Response:
             },
         }
     )
+
+
+def auth_initial_setup_status(ctx: RequestContext) -> Response:
+    required = not ctx.services.store.has_administrators()
+    response = encode_json(
+        {
+            "setup_required": required,
+            "setup_available": required
+            and bool(ctx.services.settings.initial_admin_setup_token),
+            "auth_mode": ctx.services.settings.auth_mode,
+        }
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+def auth_initial_setup(ctx: RequestContext) -> Response:
+    payload, error = _json_object(ctx)
+    if error:
+        return error
+    try:
+        model = InitialAdministratorSetup.model_validate(payload)
+    except ValidationError as exc:
+        ctx.services.store.audit(
+            "initial-administrator-setup",
+            "denied",
+            ctx.client_address,
+            {"reason": "invalid-request", "error_count": len(exc.errors())},
+            ctx.correlation_id,
+        )
+        return encode_json(
+            {"error": "initial administrator validation failed"},
+            status=422,
+        )
+    if ctx.services.store.has_administrators():
+        return encode_json({"error": "initial administrator setup is already complete"}, status=409)
+    expected_token = ctx.services.settings.initial_admin_setup_token
+    if not expected_token:
+        return encode_json(
+            {"error": "initial administrator setup token is not configured"}, status=503
+        )
+    if not hmac.compare_digest(
+        model.setup_token.encode("utf-8"), expected_token.encode("utf-8")
+    ):
+        ctx.services.store.audit(
+            "initial-administrator-setup",
+            "denied",
+            ctx.client_address,
+            {"reason": "invalid-setup-token"},
+            ctx.correlation_id,
+        )
+        return encode_json({"error": "invalid initial administrator setup token"}, status=401)
+    try:
+        administrator = ctx.services.store.initialize_local_administrator(
+            {
+                "username": model.username,
+                "display_name": model.display_name,
+                "password": model.password,
+            }
+        )
+    except ValueError as exc:
+        return encode_json({"error": str(exc)}, status=422)
+    if administrator is None:
+        return encode_json({"error": "initial administrator setup is already complete"}, status=409)
+    assert ctx.services.authentication is not None
+    principal, token = ctx.services.authentication.authenticate_local_credentials(
+        model.username, model.password
+    )
+    ctx.services.store.audit(
+        "initial-administrator-setup",
+        "allowed",
+        ctx.client_address,
+        {"auth_method": "local-account"},
+        ctx.correlation_id,
+        actor=principal.subject,
+        actor_roles=principal.roles,
+        object_type="administrator",
+        object_id=principal.subject,
+        after=administrator,
+    )
+    response = encode_json(
+        {
+            "access_token": token,
+            "token_type": "Bearer",
+            "expires_in": ctx.services.settings.directory_session_minutes * 60,
+            "principal": {
+                "subject": principal.subject,
+                "display_name": principal.display_name,
+                "roles": sorted(principal.roles),
+            },
+        },
+        status=201,
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 def auth_local_login(ctx: RequestContext) -> Response:

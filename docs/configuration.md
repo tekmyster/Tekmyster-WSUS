@@ -36,11 +36,19 @@ CA-issued certificates and disable self-signed generation for production.
 ## Authentication
 
 - `WSUS_RESEARCH_AUTH_MODE=bootstrap` is for lab use with `WSUS_RESEARCH_ADMIN_TOKEN`.
-- `WSUS_RESEARCH_AUTH_MODE=oidc` is required in production mode.
+- `WSUS_RESEARCH_AUTH_MODE=local` enables local administrator accounts and is the default Compose onboarding mode.
+- `WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN` is a unique, one-time secret of at least 32 characters used only to create the first local Global Administrator.
+- `WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN_FILE` reads that secret from a mounted secret file instead. Configure only one setup-token source.
+- `WSUS_RESEARCH_AUTH_MODE=oidc` delegates authentication to an OpenID Connect provider.
 - `WSUS_RESEARCH_OIDC_ISSUER` identifies the token issuer.
 - `WSUS_RESEARCH_OIDC_AUDIENCE` identifies the expected audience.
 - `WSUS_RESEARCH_OIDC_GROUP_ROLE_MAPPINGS` maps identity-provider groups to application roles.
 - `WSUS_RESEARCH_API_TOKEN_PEPPER` protects automation-token material and must be at least 32 characters in production.
+
+Generate the setup token with a cryptographic random generator, keep it out of
+Git and browser storage, and remove it from the running container after setup.
+The setup endpoint is rate-limited and permanently refuses additional setup
+requests after the first administrator record exists.
 
 ## Synchronization
 
