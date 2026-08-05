@@ -1076,6 +1076,14 @@ class LocalLogin(BaseModel):
     password: str = Field(min_length=1, max_length=1024)
 
 
+class InitialAdministratorSetup(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    setup_token: str = Field(min_length=1, max_length=4096)
+    username: str = Field(min_length=1, max_length=256)
+    display_name: str = Field(min_length=1, max_length=256)
+    password: str = Field(min_length=12, max_length=1024)
+
+
 class AdministratorCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     identity_type: Literal["local", "active-directory"]

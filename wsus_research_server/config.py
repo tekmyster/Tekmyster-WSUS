@@ -21,6 +21,7 @@ class Settings:
     admin_host: str = "127.0.0.1"
     admin_port: int = 8081
     admin_token: str | None = None
+    initial_admin_setup_token: str | None = None
     auth_mode: str = "bootstrap"
     oidc_issuer: str | None = None
     oidc_audience: str | None = None
@@ -131,7 +132,7 @@ def load_settings(argv: list[str] | None = None) -> Settings:
     parser.add_argument("--admin-host")
     parser.add_argument("--admin-port", type=int)
     parser.add_argument("--admin-token")
-    parser.add_argument("--auth-mode", choices=("bootstrap", "oidc", "ad"))
+    parser.add_argument("--auth-mode", choices=("bootstrap", "local", "oidc", "ad"))
     parser.add_argument("--oidc-issuer")
     parser.add_argument("--oidc-audience")
     parser.add_argument("--oidc-jwks-uri")
@@ -204,6 +205,22 @@ def load_settings(argv: list[str] | None = None) -> Settings:
         env_updates["admin_port"] = int(os.environ["WSUS_RESEARCH_ADMIN_PORT"])
     if os.environ.get("WSUS_RESEARCH_ADMIN_TOKEN"):
         env_updates["admin_token"] = os.environ["WSUS_RESEARCH_ADMIN_TOKEN"]
+    setup_token = os.environ.get("WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN")
+    setup_token_file = os.environ.get("WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN_FILE")
+    if setup_token and setup_token_file:
+        raise ValueError(
+            "configure only one of WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN or "
+            "WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN_FILE"
+        )
+    if setup_token_file:
+        secret_path = Path(setup_token_file)
+        if not secret_path.is_file():
+            raise ValueError("initial administrator setup token file does not exist")
+        if secret_path.stat().st_size > 4096:
+            raise ValueError("initial administrator setup token file is too large")
+        setup_token = secret_path.read_text(encoding="utf-8").strip()
+    if setup_token:
+        env_updates["initial_admin_setup_token"] = setup_token
     if os.environ.get("WSUS_RESEARCH_AUTH_MODE"):
         env_updates["auth_mode"] = os.environ["WSUS_RESEARCH_AUTH_MODE"]
     if os.environ.get("WSUS_RESEARCH_OIDC_ISSUER"):
@@ -549,8 +566,13 @@ def load_settings(argv: list[str] | None = None) -> Settings:
 
 
 def _validate(settings: Settings) -> None:
-    if settings.auth_mode not in {"bootstrap", "oidc", "ad"}:
-        raise ValueError("auth_mode must be bootstrap, oidc, or ad")
+    if settings.auth_mode not in {"bootstrap", "local", "oidc", "ad"}:
+        raise ValueError("auth_mode must be bootstrap, local, oidc, or ad")
+    if (
+        settings.initial_admin_setup_token
+        and len(settings.initial_admin_setup_token) < 32
+    ):
+        raise ValueError("initial administrator setup token must be at least 32 characters")
     if settings.directory_sync_interval_minutes < 5:
         raise ValueError("directory_sync_interval_minutes must be at least 5")
     if settings.directory_session_minutes < 5:
@@ -663,8 +685,8 @@ def _validate(settings: Settings) -> None:
             not settings.oidc_issuer or not settings.oidc_audience
         ):
             raise ValueError("production OIDC mode requires issuer and audience")
-        if settings.auth_mode not in {"oidc", "ad"}:
-            raise ValueError("production mode requires OIDC or AD authentication")
+        if settings.auth_mode not in {"local", "oidc", "ad"}:
+            raise ValueError("production mode requires local, OIDC, or AD authentication")
         if settings.admin_token:
             raise ValueError("bootstrap admin token is forbidden in production mode")
         if not settings.api_token_pepper or len(settings.api_token_pepper) < 32:

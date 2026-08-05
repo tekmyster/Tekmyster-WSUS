@@ -20,12 +20,34 @@ Use this mode when developing or testing from a clone:
 
 ```bash
 cp .env.example .env
-# Replace the example passwords, token pepper, and OIDC values in .env.
+# Replace the database password and token pepper, and generate a unique
+# WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN.
 docker compose up --build
 ```
 
 The default `.env.example` value tags the locally built image as
 `tekmyster-wsus-linux:local`.
+
+### First-run administrator setup
+
+Compose defaults to local administrator authentication. Before the first
+startup, generate a unique setup token of at least 32 characters:
+
+```bash
+openssl rand -hex 32
+```
+
+Store the result as `WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN` in `.env`, start
+the services, then open `https://<server>:8443/ui/` from a private management
+network. Under **Connection**, complete the first-run form with that setup token
+and the desired local administrator credentials. No default credentials exist.
+
+The setup token is constant-time compared, setup attempts are rate-limited, and
+the endpoint closes after the first administrator is created. Remove the setup
+token from `.env` and recreate `wsus-research-server` after successful setup.
+For a secret mount, configure `WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN_FILE`
+instead. OIDC or Active Directory can be selected with
+`WSUS_RESEARCH_AUTH_MODE` when managed identity is preferred.
 
 ### First-run TLS bootstrap
 

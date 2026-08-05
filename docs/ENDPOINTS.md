@@ -38,6 +38,7 @@ Access control:
 
 | Method | Path | Purpose |
 |---|---|---|
+| GET/POST | `/api/v1/auth/initial-setup` | Read first-run state or create the first local Global Administrator with the one-time setup token |
 | POST | `/api/v1/auth/local/login` | Public credential exchange for an enabled application-local administrator |
 | POST | `/api/v1/auth/ad/login` | Public Active Directory credential exchange using group mappings and direct role assignments |
 | GET/POST | `/api/v1/auth/administrators` | List or create local and validated Active Directory administrators; Global Administrator required |

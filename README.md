@@ -46,7 +46,7 @@ Implemented features verified from the current codebase:
 - Product and classification selection, offline catalog storage, approvals, deployment rings, approval templates, guarded approval undo, and compliance/reporting data structures.
 - Authenticated administrative FastAPI surface with OpenAPI output, health/readiness endpoints, protocol status, metrics, structured logs, audit records, capture indexes, and evidence bundle operations.
 - Web administration interface served under `/ui/` with bearer-protected `/ui-api/v1/` bridge.
-- OIDC-based production authentication mode and scoped automation-token infrastructure; bootstrap token mode is lab-only.
+- Local, OIDC, and Active Directory production authentication modes with scoped automation-token infrastructure; bootstrap token mode is lab-only.
 - TLS configuration for WSUS and administrative listeners.
 - Request body limits, rate limits, header redaction, XML DTD/entity rejection, content path confinement, and container hardening.
 - Dockerfile and Docker Compose deployment path using PostgreSQL and persistent content/evidence volumes.
@@ -128,9 +128,19 @@ Used by developers or testers who clone the repository and build locally:
 
 ```bash
 cp .env.example .env
-# Replace the example passwords, token pepper, and OIDC values in .env.
+# Replace the database password and token pepper, then generate a unique
+# WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN in .env.
 docker compose up --build
 ```
+
+Open `https://<server>:8443/ui/`, expand **Complete first-run administrator
+setup**, and enter the one-time setup token plus the user name and password for
+the first local administrator. No default administrator password is shipped.
+After setup, remove `WSUS_RESEARCH_INITIAL_ADMIN_SETUP_TOKEN` from `.env` and
+recreate the server container. The local account remains in PostgreSQL.
+
+To delegate authentication instead, set `WSUS_RESEARCH_AUTH_MODE=oidc` or
+`WSUS_RESEARCH_AUTH_MODE=ad` and configure the corresponding provider settings.
 
 On first startup, the `tls-bootstrap` service creates separate evaluation-only
 self-signed certificates for the WSUS and administrative listeners in the
